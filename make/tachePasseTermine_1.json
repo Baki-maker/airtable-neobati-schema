@@ -1,0 +1,1137 @@
+{
+    "name": "tachePasseTermineWebHook",
+    "flow": [
+        {
+            "id": 1,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 3246819,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -24,
+                    "y": -244
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "mcppWH"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "airtable:ActionGetRecord",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 6799864
+            },
+            "mapper": {
+                "id": "{{1.id}}",
+                "base": "appnni4RlQ8I4v9yr",
+                "table": "tblsJpjJkonnGwXEH",
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": -27,
+                    "y": 37
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "mode": "chose",
+                            "label": "applicationNeobati"
+                        },
+                        "table": {
+                            "mode": "chose",
+                            "label": "tache"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable3"
+                            },
+                            "label": "airtableOAuth (User ID: usr1Dcc3XwKBmrgPO)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "Record ID",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "IDTache",
+                        "type": "text",
+                        "label": "IDTache"
+                    },
+                    {
+                        "name": "ID (chantier)",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "ID (chantier)"
+                    },
+                    {
+                        "name": "client",
+                        "type": "text",
+                        "label": "client"
+                    },
+                    {
+                        "name": "IDChantier",
+                        "type": "text",
+                        "label": "IDChantier"
+                    },
+                    {
+                        "name": "mail",
+                        "type": "array",
+                        "label": "mail"
+                    },
+                    {
+                        "name": "nomTacheBrut",
+                        "type": "text",
+                        "label": "nomTacheBrut"
+                    },
+                    {
+                        "name": "nomTache",
+                        "type": "text",
+                        "label": "nomTache"
+                    },
+                    {
+                        "name": "statut (chantier)",
+                        "type": "array",
+                        "label": "statut (chantier)"
+                    },
+                    {
+                        "name": "photoAvant",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "width",
+                                "type": "uinteger",
+                                "label": "Width"
+                            },
+                            {
+                                "name": "height",
+                                "type": "uinteger",
+                                "label": "Height"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "filename",
+                                "type": "filename",
+                                "label": "File name"
+                            },
+                            {
+                                "name": "size",
+                                "type": "uinteger",
+                                "label": "Size"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "MIME type"
+                            },
+                            {
+                                "name": "thumbnails",
+                                "spec": [
+                                    {
+                                        "name": "small",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Small"
+                                    },
+                                    {
+                                        "name": "large",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Large"
+                                    },
+                                    {
+                                        "name": "full",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Full"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Thumbnails"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "photoAvant"
+                    },
+                    {
+                        "name": "crTerrain",
+                        "type": "text",
+                        "label": "crTerrain",
+                        "multiline": true
+                    },
+                    {
+                        "name": "MAJCrTerrain",
+                        "type": "date",
+                        "label": "MAJCrTerrain"
+                    },
+                    {
+                        "name": "photoApres",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "width",
+                                "type": "uinteger",
+                                "label": "Width"
+                            },
+                            {
+                                "name": "height",
+                                "type": "uinteger",
+                                "label": "Height"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "filename",
+                                "type": "filename",
+                                "label": "File name"
+                            },
+                            {
+                                "name": "size",
+                                "type": "uinteger",
+                                "label": "Size"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "MIME type"
+                            },
+                            {
+                                "name": "thumbnails",
+                                "spec": [
+                                    {
+                                        "name": "small",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Small"
+                                    },
+                                    {
+                                        "name": "large",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Large"
+                                    },
+                                    {
+                                        "name": "full",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Full"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Thumbnails"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "photoApres"
+                    },
+                    {
+                        "name": "TVA (chantier)",
+                        "type": "array",
+                        "label": "TVA (chantier)"
+                    },
+                    {
+                        "name": "dateDebut (chantier)",
+                        "type": "array",
+                        "label": "dateDebut (chantier)"
+                    },
+                    {
+                        "name": "dateDebut",
+                        "time": false,
+                        "type": "date",
+                        "label": "dateDebut"
+                    },
+                    {
+                        "name": "nbJr",
+                        "type": "number",
+                        "label": "nbJr"
+                    },
+                    {
+                        "name": "nbJrDevis",
+                        "type": "number",
+                        "label": "nbJrDevis"
+                    },
+                    {
+                        "name": "dateFin",
+                        "time": false,
+                        "type": "date",
+                        "label": "dateFin"
+                    },
+                    {
+                        "name": "dateFinDevis",
+                        "type": "text",
+                        "label": "dateFinDevis"
+                    },
+                    {
+                        "name": "ecartLivraison",
+                        "type": "text",
+                        "label": "ecartLivraison"
+                    },
+                    {
+                        "name": "etatTache",
+                        "type": "text",
+                        "label": "etatTache"
+                    },
+                    {
+                        "name": "etatOperationnel",
+                        "type": "text",
+                        "label": "etatOperationnel"
+                    },
+                    {
+                        "name": "MAJEtatTache",
+                        "type": "date",
+                        "label": "MAJEtatTache"
+                    },
+                    {
+                        "name": "etat[N-1]",
+                        "type": "array",
+                        "label": "etat[N-1]"
+                    },
+                    {
+                        "name": "visuel",
+                        "type": "text",
+                        "label": "visuel"
+                    },
+                    {
+                        "name": "mailStatutTache",
+                        "spec": [
+                            {
+                                "name": "label",
+                                "type": "text",
+                                "label": "Label"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "mailStatutTache"
+                    },
+                    {
+                        "name": "mailStatutChantier",
+                        "spec": [
+                            {
+                                "name": "label",
+                                "type": "text",
+                                "label": "Label"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "mailStatutChantier"
+                    },
+                    {
+                        "name": "indiceTache",
+                        "type": "text",
+                        "label": "indiceTache"
+                    },
+                    {
+                        "name": "noteTache",
+                        "type": "text",
+                        "label": "noteTache"
+                    },
+                    {
+                        "name": "achatHT",
+                        "type": "number",
+                        "label": "achatHT"
+                    },
+                    {
+                        "name": "TJMCout (ressource)",
+                        "type": "array",
+                        "label": "TJMCout (ressource)"
+                    },
+                    {
+                        "name": "TJMVente (ressource)",
+                        "type": "array",
+                        "label": "TJMVente (ressource)"
+                    },
+                    {
+                        "name": "MOHT",
+                        "type": "text",
+                        "label": "MOHT"
+                    },
+                    {
+                        "name": "MOSousTraiteHT",
+                        "type": "text",
+                        "label": "MOSousTraiteHT"
+                    },
+                    {
+                        "name": "coutReelHT",
+                        "type": "text",
+                        "label": "coutReelHT"
+                    },
+                    {
+                        "name": "coutDevisHT",
+                        "type": "text",
+                        "label": "coutDevisHT"
+                    },
+                    {
+                        "name": "CADevisHT",
+                        "type": "text",
+                        "label": "CADevisHT"
+                    },
+                    {
+                        "name": "CADevisTTC",
+                        "type": "text",
+                        "label": "CADevisTTC"
+                    },
+                    {
+                        "name": "margeBruteHT",
+                        "type": "text",
+                        "label": "margeBruteHT"
+                    },
+                    {
+                        "name": "margeBruteHT%",
+                        "type": "text",
+                        "label": "margeBruteHT%"
+                    },
+                    {
+                        "name": "indiceMargeBrute%",
+                        "type": "text",
+                        "label": "indiceMargeBrute%"
+                    },
+                    {
+                        "name": "IPTache",
+                        "type": "text",
+                        "label": "IPTache"
+                    },
+                    {
+                        "name": "ID (ressource)",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "ID (ressource)"
+                    },
+                    {
+                        "name": "N-1",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "N-1"
+                    },
+                    {
+                        "name": "N+1",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "N+1"
+                    },
+                    {
+                        "name": "statut (ressource)",
+                        "type": "array",
+                        "label": "statut (ressource)"
+                    },
+                    {
+                        "name": "DdC (ressource)",
+                        "type": "array",
+                        "label": "DdC (ressource)"
+                    },
+                    {
+                        "name": "DfC (ressource)",
+                        "type": "array",
+                        "label": "DfC (ressource)"
+                    },
+                    {
+                        "name": "dispo?",
+                        "type": "text",
+                        "label": "dispo?"
+                    },
+                    {
+                        "name": "MAJRec",
+                        "type": "date",
+                        "label": "MAJRec"
+                    },
+                    {
+                        "name": "n°",
+                        "type": "number",
+                        "label": "n°"
+                    },
+                    {
+                        "name": "nomClient (chantier)",
+                        "type": "array",
+                        "label": "nomClient (chantier)"
+                    },
+                    {
+                        "name": "jalon",
+                        "type": "boolean",
+                        "label": "jalon"
+                    },
+                    {
+                        "name": "KM (chantier)",
+                        "type": "array",
+                        "label": "KM (chantier)"
+                    },
+                    {
+                        "name": "KMCout",
+                        "type": "text",
+                        "label": "KMCout"
+                    },
+                    {
+                        "name": "KMDevis",
+                        "type": "text",
+                        "label": "KMDevis"
+                    },
+                    {
+                        "name": "ligneFacture",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "ligneFacture"
+                    },
+                    {
+                        "name": "histoTache",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "histoTache"
+                    },
+                    {
+                        "name": "testKanban",
+                        "type": "text",
+                        "label": "testKanban"
+                    },
+                    {
+                        "name": "Copie de histoTache",
+                        "type": "text",
+                        "label": "Copie de histoTache"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "filter": {
+                "name": "verificationEtatTacheTermineOK",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{toString(3.`statut (chantier)`[])}}",
+                            "b": "en cours",
+                            "o": "text:contain"
+                        },
+                        {
+                            "a": "{{3.etatTache}}",
+                            "b": "termine",
+                            "o": "text:equal"
+                        },
+                        {
+                            "a": "{{parseDate(3. + 3.MAJRec; \"YYYY-MM-DDTHH:mm:ss.SSSZ\")}}",
+                            "b": "{{addMinutes(now; -10)}}",
+                            "o": "date:greaterorequal"
+                        },
+                        {
+                            "a": "{{3.`etat[N-1]`[]}}",
+                            "b": "termine",
+                            "o": "text:contain"
+                        }
+                    ],
+                    [
+                        {
+                            "a": "{{3.`etat[N-1]`[]}}",
+                            "o": "notexist"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "array": "{{3.photoApres}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 452,
+                    "y": 47
+                },
+                "restore": {
+                    "expect": {
+                        "array": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "mode": "edit",
+                        "name": "array",
+                        "spec": [],
+                        "type": "array",
+                        "label": "Array"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "http:DownloadFile",
+            "version": 4,
+            "parameters": {
+                "authenticationType": "noAuth"
+            },
+            "mapper": {
+                "url": "{{4.url}}",
+                "shareCookies": false,
+                "stopOnHttpError": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 753,
+                    "y": 43
+                },
+                "restore": {
+                    "expect": {
+                        "headers": {
+                            "mode": "chose"
+                        },
+                        "shareCookies": {
+                            "mode": "chose"
+                        },
+                        "queryParameters": {
+                            "mode": "chose"
+                        },
+                        "stopOnHttpError": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "authenticationType": {
+                            "label": "No authenticationUse when no credentials are required for the request."
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "authenticationType",
+                        "type": "select",
+                        "label": "Authentication type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "noAuth",
+                                "apiKey",
+                                "basicAuth",
+                                "oAuth"
+                            ]
+                        }
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "stopOnHttpError",
+                        "type": "boolean",
+                        "label": "Return error if HTTP request fails",
+                        "required": true
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "headers",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true,
+                                    "validate": {
+                                        "pattern": "^[-!#$%&'*+.^_`|~0-9A-Za-z]+$"
+                                    }
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Header"
+                        },
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "queryParameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Parameter"
+                        },
+                        "type": "array",
+                        "label": "Query parameters"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "builtin:BasicAggregator",
+            "version": 1,
+            "parameters": {
+                "feeder": 4,
+                "target": "7.attachments"
+            },
+            "mapper": {
+                "data": "{{5.data}}",
+                "filename": "{{5.fileName}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1065,
+                    "y": 45
+                },
+                "restore": {
+                    "extra": {
+                        "feeder": {
+                            "label": "Iterator [4]"
+                        },
+                        "target": {
+                            "label": "Attachments"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "filename",
+                        "type": "filename",
+                        "label": "File name",
+                        "required": true
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Data",
+                        "required": true
+                    }
+                ],
+                "advanced": true
+            },
+            "flags": {
+                "groupBy": "{{3.id}}"
+            }
+        },
+        {
+            "id": 7,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 6502797
+            },
+            "mapper": {
+                "to": [
+                    "blais.thierry@gmail.com",
+                    "chefChantier@neobati.fr"
+                ],
+                "content": "Bonjour, <br>\n\nLa tâche {{3.nomTache}} du chantier pour le client {{3.client}} est officiellement terminée. <br>\n\nÉtat opérationnel : {{3.etatOperationnel}} <br>\n\nDate et heure du changement de statut : {{formatDate(3.MAJEtatTache; \"DD MM  YYYY à HH:mm\")}} <br>\n\nCommentaire terrain : {{3.crTerrain}}<br>\n\nVous trouverez ci-joint les photos associées à cette tâche. <br>\n\nBien cordialement,",
+                "subject": "▲ tache qui a bascule en \"termine\" ▲",
+                "bodyType": "rawHtml",
+                "attachments": "{{6.array}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1373,
+                    "y": 38
+                },
+                "restore": {
+                    "expect": {
+                        "cc": {
+                            "mode": "chose"
+                        },
+                        "to": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null
+                            ]
+                        },
+                        "bcc": {
+                            "mode": "chose"
+                        },
+                        "from": {
+                            "mode": "chose"
+                        },
+                        "bodyType": {
+                            "label": "Raw HTML"
+                        },
+                        "attachments": {
+                            "mode": "edit"
+                        },
+                        "emailHeaders": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            },
+                            "label": "makeGamil (blais.thierry@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true
+                        },
+                        "type": "array",
+                        "label": "To",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "attachments",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment"
+                        },
+                        "type": "array",
+                        "label": "Attachments"
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From"
+                    },
+                    {
+                        "name": "cc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "CC recipients"
+                    },
+                    {
+                        "name": "bcc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "BCC recipients"
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header"
+                        },
+                        "type": "array",
+                        "label": "Additional email headers"
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
