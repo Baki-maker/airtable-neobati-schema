@@ -1,0 +1,3787 @@
+[
+  {
+    "id": "tblJY52aKusdYMtQZ",
+    "name": "chantier",
+    "primaryFieldId": "fldonmBi3H7gtD6kn",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"chantier_\" & {fld8bn3onahHacJtY} & \"_\" & \r\nSUBSTITUTE(LOWER({fld464Rsp8bsQCuTA}), \" \", \"\") & \r\n\"_client.\" & SUBSTITUTE(LOWER({fldlErFKMI9HWntnE}), \" \", \"\")",
+          "referencedFieldIds": [
+            "fld8bn3onahHacJtY",
+            "fld464Rsp8bsQCuTA",
+            "fldlErFKMI9HWntnE"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldonmBi3H7gtD6kn",
+        "name": "ID",
+        "description": "simple champ \"technique\" qui permet d'avoir un identifiant unique pour un chantier donné (quel que soit le nombre de tâches associées à ce chantier)"
+      },
+      {
+        "type": "multilineText",
+        "id": "fld464Rsp8bsQCuTA",
+        "name": "nomChantier"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblti5bn9j2gJJD1c",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldO4wkmXkgAmaZi5"
+        },
+        "id": "fldlErFKMI9HWntnE",
+        "name": "nomClient (client)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldlErFKMI9HWntnE",
+          "fieldIdInLinkedTable": "fldM3x0K7laFqvmOy",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selxvRfJRayn6M5Mu",
+                  "name": "particulier",
+                  "color": "greenLight1"
+                },
+                {
+                  "id": "sel6PrraqecHnV8Hv",
+                  "name": "professionnel",
+                  "color": "yellowBright"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fldCgBxFHENPa7VuX",
+        "name": "type (client)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldlErFKMI9HWntnE",
+          "fieldIdInLinkedTable": "fldMB7KAVpJ3kK5ce",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldWWNzS8nbqOoWc0",
+        "name": "email (client)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldZVR8E7TEFFjcV4",
+          "fieldIdInLinkedTable": "fldL5659ph1rMnwsm",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "flduuz2zvFFJFtvmc",
+        "name": "devisTTC (devis)",
+        "description": "champ \"naviguant\" depuis la table \"devis\" permettant d'avoir la valeur du devis TTC associé au chantier considéré "
+      },
+      {
+        "type": "count",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA"
+        },
+        "id": "fldXaTts5YMFnA56a",
+        "name": "nbTache (tache)",
+        "description": "champ qui permet (depuis la table \"tache\") d'identifier le nombre de tâches associées à un chantier donné"
+      },
+      {
+        "type": "count",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldjHLndJ230VJFuT",
+                  "sel12w7wPipN2ceSM"
+                ]
+              }
+            ]
+          }
+        },
+        "id": "fld8sbOB93hjahuK7",
+        "name": "nbTacheOK (tache)",
+        "description": "champ qui permet (depuis la table \"tache\") d'identifier le nombre de tâches associées à un chantier donné qui sont en statut \"termine\""
+      },
+      {
+        "type": "count",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldjHLndJ230VJFuT",
+                  "selWE41F3JBPYElOm"
+                ]
+              }
+            ]
+          }
+        },
+        "id": "fldMXh80UVX7eP5Y1",
+        "name": "nbTacheEnCours (tache)",
+        "description": "champ qui permet (depuis la table \"tache\") d'identifier le nombre de tâches associées à un chantier donné qui sont en statut \"en cours\""
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldlErFKMI9HWntnE",
+          "fieldIdInLinkedTable": "fldXgEigaycruJVH7",
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldLVkasSdGHT0j9b",
+        "name": "TVA (client)",
+        "description": "champ naviguant depuis la table \"client\" récupérant le taux de TVA en fonction du type de client"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fld8sbOB93hjahuK7} = {fldXaTts5YMFnA56a}, {fld8sbOB93hjahuK7}>0),\r\n  \"✅ termine\",\r\n  IF(\r\n    OR({fld8sbOB93hjahuK7} > 0, {fldMXh80UVX7eP5Y1} > 0),\r\n    \"⚪️ en cours\",\r\n    \"⏳ a venir\"\r\n  )\r\n)",
+          "referencedFieldIds": [
+            "fld8sbOB93hjahuK7",
+            "fldXaTts5YMFnA56a",
+            "fldMXh80UVX7eP5Y1"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldkdJbxurzhhVtaf",
+        "name": "statut",
+        "description": "champ calcule qui permet de définir de façon objective le statut d'un chantier dans sa globalité (termine, en cours ou a venir)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldlErFKMI9HWntnE",
+          "fieldIdInLinkedTable": "fldSMyCc00aSUV5Xv",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldn1wZXMuFLrcOxH",
+        "name": "adresseClient (client)",
+        "description": "champ naviguant depuis la table \"client\" récupérant l'adresse officielle du client ou du lieu du chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "DATEADD({fldmNb4rdCjawxEGA}, -4, 'month')",
+          "referencedFieldIds": [
+            "fldmNb4rdCjawxEGA"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fld8BEJCBp7MuIR5l",
+        "name": "dateEnvoiDevis",
+        "description": "champ \"calculé\" à partir de la date de début théorique de début du chantier.\nLa convention totalement arbitraire de 1 mois a été prise (la date d'envoi du devis doit avoir lieu 1 mois avant la date effective de début du chantier)"
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 1
+        },
+        "id": "fldQl0draQY7iTwfa",
+        "name": "KM"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldmNb4rdCjawxEGA",
+        "name": "dateDebut",
+        "description": "Simple saisie manuelle de la date de début effective du chantier considéré"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fld67rCE0HzB0Sv0c",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fld78mMrOLuUPlywf",
+        "name": "nbJr (tache)",
+        "description": "champ de cumul (depuis la table \"tache\") du nombre de jours effectivement passés sur un chantier (en cours ou termine)"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldz90FrOXm5aweHA",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldYiWuTGGF1jUprH",
+        "name": "nbJrDevis (tache)",
+        "description": "champ de cumul (depuis la table \"tache\") du nombre de jours théorique passés sur un chantier (en cours ou termine)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldYiWuTGGF1jUprH}, \r\nWORKDAY({fldmNb4rdCjawxEGA}, {fldYiWuTGGF1jUprH})\r\n)",
+          "referencedFieldIds": [
+            "fldYiWuTGGF1jUprH",
+            "fldmNb4rdCjawxEGA"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldcHXByo0wVBdBQx",
+        "name": "dateFin",
+        "description": "champ \"calculé\" qui détermine une date théorique de fin de chantier à partir :\n- de la date de début du chantier (saisie manuelle)\n- du nombre de jours estimés pour réaliser le chantier en question (pour résumer, si le nombre de jours effectifs est > nombre de jours estimés, l'entreprise n'est pas dans une situation enviable)"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fld61v38fbaeKtF3L",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldOmuM5IgLR9kA7Z",
+        "name": "CADevisHT (tache)",
+        "description": "Ce champ fait naviguer des informations depuis la table \"tache\".\nCette navigation n'a lieu que si le chantier en question est en statut \"en cours ou \"termine\" (vide sinon)\nCe champ prend tout en compte (nbre jours du devis, le TJM de la ressource, les éventuels achats associés à la tâche et le kilométrage)"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldY4bGA3pD8rw5FN",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldvgH0LFipw9xFeQ",
+        "name": "coutDevisHT (tache)",
+        "description": "champ de cumul (depuis la table \"tache\") représentant le coût de réalisation tel que estimé par le devis (HT) de la tâche ((MOHT MOSousTraiteHT + achatHT + KMCout)"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldW0uhoHB8MESS9y",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld9keYv5nz27ZjR3",
+        "name": "coutReelHT (tache)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fld9keYv5nz27ZjR3} > 0, {fldvgH0LFipw9xFeQ}),\r\n  {fldvgH0LFipw9xFeQ} - {fld9keYv5nz27ZjR3},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld9keYv5nz27ZjR3",
+            "fldvgH0LFipw9xFeQ"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldvmp7rF7Ys5oWcv",
+        "name": "ecartDevisReelHT"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldXd83Kq7HV0jqMo",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldjfV09lClNiYKZu",
+        "name": "margeBrut (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" mais via une fonction d'agrégation (somme) avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nL'opération est la soustraction entre le champ \"CADevisHT \" (défini précédemment) et le champ \"coutReelHT\" "
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldXd83Kq7HV0jqMo",
+          "referencedFieldIds": [],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "doesNotContain",
+                "operands": [
+                  "fld8cgFdmNPRZMhiJ",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldUqB7tgM20lLAaK",
+        "name": "margeMoyenneBrut (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" mais via une fonction de moyenne (average) avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nUn chantier étant composé de plusieurs tâches, le champ précédent \"margeBrute (tache)\" calculait la sommes des marges brutes pour un chantier donné.\nIci, nous calculons la moyenne des marges brutes par tâche."
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldRknrcBDfBOUlDL",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldQlCRvOn5eSJep2",
+        "name": "MOHT (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" mais via une fonction de cumul avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nIci, nous calculons le coût total de la main d'œuvre interne (HT) associé aux différentes tâches d'un même chantier [A]"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldVRoeoc0VTO9pND",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld6tyWHzkqRXX2Bk",
+        "name": "MOSousTraiteHT (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" mais via une fonction de cumul avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nIci, nous calculons le coût total de la main d'œuvre sous traitée (HT) associé aux différentes tâches d'un même chantier [B]"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldGqx2OjLyerSYKZ",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldk48XPDgmD7RoyC",
+        "name": "achatHT (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" via une fonction de cumul avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nIci, nous calculons le coût total lié aux achats (HT) associé aux différentes tâches d'un même chantier [C]"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(OR({fldkdJbxurzhhVtaf}=\"✅ termine\", {fldkdJbxurzhhVtaf}=\"⚪️ en cours\"),{fldQlCRvOn5eSJep2} + {fld6tyWHzkqRXX2Bk} + {fldk48XPDgmD7RoyC}\r\n)",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf",
+            "fldQlCRvOn5eSJep2",
+            "fld6tyWHzkqRXX2Bk",
+            "fldk48XPDgmD7RoyC"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld40a840JBABorYS",
+        "name": "coutReelHT",
+        "description": "Le coût réel ([A] + [B] + [C]) d'unn chantier avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(OR({fldkdJbxurzhhVtaf}=\"✅ termine\", {fldkdJbxurzhhVtaf}=\"⚪️ en cours\"),({fldQlCRvOn5eSJep2} + {fld6tyWHzkqRXX2Bk}) / {fldk48XPDgmD7RoyC}\r\n)",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf",
+            "fldQlCRvOn5eSJep2",
+            "fld6tyWHzkqRXX2Bk",
+            "fldk48XPDgmD7RoyC"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldHc3ANCPULuZRkd",
+        "name": "MOVsAchatHT",
+        "description": "Le rapport entre le coût de la main d'œuvre rapporté aux achat pour un chantier donné (([A] + [B]) / [C])"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldOmuM5IgLR9kA7Z} > 0, {fldjfV09lClNiYKZu} / {fldOmuM5IgLR9kA7Z}, BLANK())",
+          "referencedFieldIds": [
+            "fldOmuM5IgLR9kA7Z",
+            "fldjfV09lClNiYKZu"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldA8EDClP76bP9Ac",
+        "name": "margeBrute%",
+        "description": "champ calculé à partir des champs \"margeBrut (tache)\" et  \"CADevisHT (tache)\".\nL'opération est la suivante := \"margeBrut (tache)\" / \"CADevisHT (tache)\""
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhzGaWFTDPBL64n",
+          "fieldIdInLinkedTable": "fldQZq89w6lpUoJKr",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "!=",
+                "operands": [
+                  "fldegsoeQNl55I9xB",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldcnGmUInWru4EJq",
+        "name": "CADevisHT_termine (facture)",
+        "description": "champ \"naviguant\" depuis la table \"facture\" qui somme le champ \"CADevisHT\" par ligne de tache pour un chantier donné (en cours ou termine)\nSomme des colonnes [A], [B], [C] et [D]"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhzGaWFTDPBL64n",
+          "fieldIdInLinkedTable": "fldZwMzcc9DfEtddz",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "!=",
+                "operands": [
+                  "fldegsoeQNl55I9xB",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldvk9Jrca0r5bHON",
+        "name": "CADevisHT_termine_paye (facture)",
+        "description": "colonne [A] := champ identique au champ précédent (filtre des chantiers + somme des lignes de taches) .... mais uniquement celles qui ont été réglé en temps et en heure"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhzGaWFTDPBL64n",
+          "fieldIdInLinkedTable": "fldN574WhcK7EI9Sc",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "!=",
+                "operands": [
+                  "fldegsoeQNl55I9xB",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldR7OSKmXrmjazc5",
+        "name": "CADevisHT_termine_payeRetard (facture)",
+        "description": "colonne [B] := champ identique au champ précédent (filtre des chantiers + somme des lignes de taches) .... mais uniquement celles qui ont été réglé avec retard"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhzGaWFTDPBL64n",
+          "fieldIdInLinkedTable": "fldeAXewuvecQnEm5",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "!=",
+                "operands": [
+                  "fldegsoeQNl55I9xB",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldFXpBaXYCNgkWbu",
+        "name": "CADevisHT_termine_enAttente (facture)",
+        "description": "colonne [C] := champ identique au champ précédent (filtre des chantiers + somme des lignes de taches) .... mais uniquement celles en attente de paiement (la date limite n'est pas dépassée)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhzGaWFTDPBL64n",
+          "fieldIdInLinkedTable": "fldDpUKEvqXMDGJGG",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "!=",
+                "operands": [
+                  "fldegsoeQNl55I9xB",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld0Vag7RUCQ5Q4q1",
+        "name": "CADevisHT_termine_impaye (facture)",
+        "description": "colonne [C] := champ identique au champ précédent (filtre des chantiers + somme des lignes de taches) .... mais en impaye (la date limite est dépassée)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldcnGmUInWru4EJq},\r\n({fldFXpBaXYCNgkWbu} + {fld0Vag7RUCQ5Q4q1}) * (1 + {fldLVkasSdGHT0j9b})\r\n)",
+          "referencedFieldIds": [
+            "fldcnGmUInWru4EJq",
+            "fldFXpBaXYCNgkWbu",
+            "fld0Vag7RUCQ5Q4q1",
+            "fldLVkasSdGHT0j9b"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldItbLPWKUuFEbrk",
+        "name": "soldeClient",
+        "description": "Somme (avec ajout de la TVA) de ce que doit encore le client (en attente + impaye)"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldIMptlRNPwThKLA",
+          "fieldIdInLinkedTable": "fldGqx2OjLyerSYKZ",
+          "referencedFieldIds": [
+            "fldkdJbxurzhhVtaf"
+          ],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "doesNotContain",
+                "operands": [
+                  "fld8cgFdmNPRZMhiJ",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldYXmvs0pAu4sX0d",
+        "name": "achatEngageHT (tache)",
+        "description": "champ \"naviguant\" depuis ma table \"tache\" via une fonction de cumul avec une condition sur le statut du chantier (soit en cours, soit termine, vide sinon).\nIci, nous calculons le coût total lié aux achats (HT) associé aux différentes tâches d'un même chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldcnGmUInWru4EJq},{fldYXmvs0pAu4sX0d} * 1.2\r\n)",
+          "referencedFieldIds": [
+            "fldcnGmUInWru4EJq",
+            "fldYXmvs0pAu4sX0d"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld4pvoFE2S9rkkn1",
+        "name": "achatEngageTTC",
+        "description": "champ de calcul pour le passage en TTC (pour les chantiers en cours ou termine) des achats réalisés pour le compte du chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldcnGmUInWru4EJq},{fld6tyWHzkqRXX2Bk} * 1.2\r\n)",
+          "referencedFieldIds": [
+            "fldcnGmUInWru4EJq",
+            "fld6tyWHzkqRXX2Bk"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldzpbEHxRtwMkBGv",
+        "name": "MOSousTraiteTTC",
+        "description": "champ de calcul pour le passage en TTC (pour les chantiers en cours ou termine) du coût de la main d'œuvre sous traitée"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldZVR8E7TEFFjcV4",
+          "fieldIdInLinkedTable": "fldIgsv9nKLj04jbq",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld64RIRF1u3pHNFv",
+        "name": "acompteTTCPaye (devis)",
+        "description": "champ naviguant depuis la table \"devis\" récupérant l'acompte TTC éventuellement versé"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldcnGmUInWru4EJq},{fld64RIRF1u3pHNFv} - ({fld4pvoFE2S9rkkn1} + {fldQlCRvOn5eSJep2} + {fldzpbEHxRtwMkBGv})\r\n)",
+          "referencedFieldIds": [
+            "fldcnGmUInWru4EJq",
+            "fld64RIRF1u3pHNFv",
+            "fld4pvoFE2S9rkkn1",
+            "fldQlCRvOn5eSJep2",
+            "fldzpbEHxRtwMkBGv"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldG687oFDyuVcIxq",
+        "name": "tresoNet",
+        "description": "champ qui \"par construction\" est négatif (sauf exception d'un montant d'acompte = montant devis)\nCe champ soustrait à l'acompte versé (ou pas) l'ensemble des dépenses associées à la réalisation du chantier [ (achat(TTC) + cout main œuvre interne + cout main œuvre sous-traitée (TTC]"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\nAND({fld9keYv5nz27ZjR3},{fldOmuM5IgLR9kA7Z}),\r\n{fld9keYv5nz27ZjR3} / {fldOmuM5IgLR9kA7Z}\r\n)\r\n\r\n",
+          "referencedFieldIds": [
+            "fld9keYv5nz27ZjR3",
+            "fldOmuM5IgLR9kA7Z"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldACUhfTYp4u9QE7",
+        "name": "avancementFinancier%",
+        "description": "champ de calcul permettant de visualiser la \"pertinence\" du devis en comparant les coûts effectifs rapportés aux chiffres prévus par le devis.\nIdéalement, doit être inférieur  à 1"
+      },
+      {
+        "type": "autoNumber",
+        "id": "fld8bn3onahHacJtY",
+        "name": "n°"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"1 Place du Commerce, 44000 Nantes\"",
+          "referencedFieldIds": [],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldI0eDQTmDeAfRQm",
+        "name": "adresseNeobati"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldJ1dh2wgIeKvfAv"
+        },
+        "id": "fldIMptlRNPwThKLA",
+        "name": "ID (tache)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblrUcJG3kNCAy0eB",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldPaoE8Mv2Zfm75q"
+        },
+        "id": "fldZVR8E7TEFFjcV4",
+        "name": "ID (devis)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblpmcvAQFucslfrq",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldl0ZYB7iJxjvPZZ"
+        },
+        "id": "fldhzGaWFTDPBL64n",
+        "name": "ID (facture)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldZVR8E7TEFFjcV4",
+          "fieldIdInLinkedTable": "fldQXtq7t4cMoPz5O",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldUbc8TLko4mRDD1",
+        "name": "acompteTTC (devis)",
+        "description": "champ \"naviguant\" depuis la table \"devis\" permettant de connaître la hauteur de l'acompte (TTC) promis lors de la signature du devis "
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldZVR8E7TEFFjcV4",
+          "fieldIdInLinkedTable": "fldlrD25JzBnGkVmk",
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldofFSfnXJGQICj1",
+        "name": "acompteTTC? (devis)",
+        "description": "champ \"calcule\" permettant de qualifier le statut d'un acompte associé à un chantier donné (\"🚫 sans acompte\",\n  \"✅ OUI\", \"❌ NON\")"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldZVR8E7TEFFjcV4",
+          "fieldIdInLinkedTable": "fldIgsv9nKLj04jbq",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld55t5yAexPRR8Bt",
+        "name": "acomptePayeTTC (devis)",
+        "description": "champ \"naviguant\" depuis la table \"devis\" permettant de connaître la valeur de l'acompte (TTC) effectivement versé"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblFM5ybFUlFNbSaF",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldizt6YutdFW4Yqy"
+        },
+        "id": "fldpfdCGes88PZew5",
+        "name": "histoTache"
+      },
+      {
+        "type": "singleLineText",
+        "id": "fldoaW1lQ5cEKhUVs",
+        "name": "ligneFacture"
+      },
+      {
+        "type": "singleLineText",
+        "id": "fldBiIHAG1QAIUadM",
+        "name": "ligneFacture 2"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwkiha50884Jt3ds",
+        "name": "[PRC-Grid]",
+        "type": "grid"
+      },
+      {
+        "id": "viwdh11bDPXHWUzPK",
+        "name": "[OP-Grid] C2C",
+        "type": "grid"
+      },
+      {
+        "id": "viwGr4vvOgEPDp7xC",
+        "name": "[OP-Galery] C2C - xTermine",
+        "type": "gallery"
+      },
+      {
+        "id": "viwBbyFYqoCmSkJjZ",
+        "name": "[OP-Galery] C2C - Termine",
+        "type": "gallery"
+      },
+      {
+        "id": "viwmtrO2oDT87vhoK",
+        "name": "[OP-Timeline] - C2C + Adm",
+        "type": "timeline"
+      },
+      {
+        "id": "viwWOZGYc4ywOiO4v",
+        "name": "[OP-Grid] Adm",
+        "type": "grid"
+      },
+      {
+        "id": "viw3xOIs5LhAC4Nsb",
+        "name": "[PIL-Grid] Dir + C2C",
+        "type": "grid"
+      },
+      {
+        "id": "viw4Z0kikThLec5Co",
+        "name": "[PIL-Grid] Dir + Adm",
+        "type": "grid"
+      }
+    ]
+  },
+  {
+    "id": "tblsJpjJkonnGwXEH",
+    "name": "tache",
+    "primaryFieldId": "fldjijhgvi5dXkSE4",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fldJ1dh2wgIeKvfAv} & \"-\" & {fldefIHgBKBrpfufN} & \"-\" & {fldDDnQI6VGIHBU8R}",
+          "referencedFieldIds": [
+            "fldJ1dh2wgIeKvfAv",
+            "fldefIHgBKBrpfufN",
+            "fldDDnQI6VGIHBU8R"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldjijhgvi5dXkSE4",
+        "name": "IDTache",
+        "description": "simple champ \"technique\" qui permet d'avoir un identifiant unique pour un tâche donnée"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblJY52aKusdYMtQZ",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldIMptlRNPwThKLA"
+        },
+        "id": "fldJ1dh2wgIeKvfAv",
+        "name": "ID (chantier)",
+        "description": "▲ champ MANUEL ▲\nL'alimentation de ce champ consiste à mettre en face de chaque tâche le chantier associé.\nLa qualité de ce mapping est absolument essentiel pour la qualité / cohérence des chiffres économiques"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fldC0eO7Wv1VeyDhA} & \"\"",
+          "referencedFieldIds": [
+            "fldC0eO7Wv1VeyDhA"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldeHgcmXFYB05Jhq",
+        "name": "client",
+        "description": "champ technique (simple transformation en chaîne de caractères d'un champ lié pour faciliter les futures automatisations utilisant le champ premier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fldJ1dh2wgIeKvfAv} & \"\"",
+          "referencedFieldIds": [
+            "fldJ1dh2wgIeKvfAv"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldsFMdMiiREnkMe6",
+        "name": "IDChantier",
+        "description": "champ technique (simple transformation en chaîne de caractères d'un champ lié pour faciliter les futures automatisations utilisant le champ premier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldWWNzS8nbqOoWc0",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldecQxqPd3bzzPKk",
+        "name": "mail",
+        "description": "champ de navigation depuis la table \"client\", mis en place pour les automatisations"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selsCHNYwxvHEoZYe",
+              "name": "preparation / installation",
+              "color": "blueLight2"
+            },
+            {
+              "id": "selwSaAtQgjzrfvMc",
+              "name": "demolition / terrassement",
+              "color": "cyanLight2"
+            },
+            {
+              "id": "selqDytID2BBpBdLW",
+              "name": "gros-oeuvre / reseau",
+              "color": "tealLight2"
+            },
+            {
+              "id": "selKFVFaxoVwUMOnC",
+              "name": "second-oeuvre / pose",
+              "color": "greenLight2"
+            },
+            {
+              "id": "seluEBFY6C10ParYo",
+              "name": "finition",
+              "color": "yellowLight2"
+            },
+            {
+              "id": "selvR9FA2LEMS8uG2",
+              "name": "nettoyage",
+              "color": "orangeLight2"
+            },
+            {
+              "id": "selerWbifgcdJRKsn",
+              "name": "repli",
+              "color": "redLight2"
+            },
+            {
+              "id": "selk24oirjL7DswbC",
+              "name": "electricite (fine)",
+              "color": "pinkLight2"
+            },
+            {
+              "id": "selogtMtSaQZgyT4b",
+              "name": "menuiserie (fine)",
+              "color": "purpleLight2"
+            }
+          ]
+        },
+        "id": "fldNbMTpJvVsm6nS5",
+        "name": "nomTacheBrut",
+        "description": "champ pour déterminer le type de tâche (en sélection unique)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "SUBSTITUTE({fldNbMTpJvVsm6nS5}, \" \", \"\")",
+          "referencedFieldIds": [
+            "fldNbMTpJvVsm6nS5"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldDDnQI6VGIHBU8R",
+        "name": "nomTache",
+        "description": "champ purement technique nécessaire pour certaines automarisations (conversion en texte \"pur\" du champ \"nomTacheBrut)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldkdJbxurzhhVtaf",
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fld8cgFdmNPRZMhiJ",
+        "name": "statut (chantier)",
+        "description": "Champ \"naviguant\" depuis la table \"chantier\" permettant de caractériser objectivement le statut d'un chantier (✅ termine,\n\"⚪️ en cours\", \"⏳ a venir\")"
+      },
+      {
+        "type": "multipleAttachments",
+        "options": {
+          "isReversed": false
+        },
+        "id": "fldRZUB4kwjTopmcQ",
+        "name": "photoAvant",
+        "description": "champ généré par l'IA devant illustrer (à partir du nom de la tâche) un état des lieux avant intervention de Neobati"
+      },
+      {
+        "type": "multilineText",
+        "id": "fldmmnXhfsmHn96t7",
+        "name": "crTerrain",
+        "description": "champ généré par l'IA à partir du champ \"nomtache\".\nCela est censé correspondre à ce que pourrait saisir un artisan (interne ou sous-traitance) concernant ce qui a été effectivement réalisé pour une tâche donnée"
+      },
+      {
+        "type": "lastModifiedTime",
+        "options": {
+          "isValid": true,
+          "referencedFieldIds": [
+            "fldmmnXhfsmHn96t7"
+          ],
+          "result": {
+            "type": "dateTime",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              },
+              "timeFormat": {
+                "name": "12hour",
+                "format": "h:mma"
+              },
+              "timeZone": "client"
+            }
+          }
+        },
+        "id": "fldDkQdvNiKeldDvz",
+        "name": "MAJCrTerrain",
+        "description": "champ technique indiquant la date et l'heure de la dernière modification du champ \"crTerrain\" (ce champ a été créé car nécessaire pour une certaine automatisation)"
+      },
+      {
+        "type": "multipleAttachments",
+        "options": {
+          "isReversed": false
+        },
+        "id": "fldib8skcDrfz0nPz",
+        "name": "photoApres",
+        "description": "même type de champ que pour le champ \"photoAvant\" :\nchamp généré par l'IA devant illustrer (à partir du nom de la tâche) un état des lieux après l'intervention de Neobati"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldLVkasSdGHT0j9b",
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldhiZYqYEP6IcG8F",
+        "name": "TVA (chantier)",
+        "description": "champ récupérant le niveau de TVA forfaitaire en fonction du type de client (particulier ou entreprise)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldmNb4rdCjawxEGA",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldORsW32aSiYn5St",
+        "name": "dateDebut (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" récupérant la date (saisie manuellement) de début du chantier."
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldfMfb8vgR3h8qL4",
+        "name": "dateDebut",
+        "description": "champ introduisant la notion de dépendance de date (3 variables interconnectées, 2 suffisent à déterminer la 3ème)/\nPar convention, cette date de début est calée sur la date début officielle du chantier"
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 0
+        },
+        "id": "fld67rCE0HzB0Sv0c",
+        "name": "nbJr",
+        "description": "champs de dépendance de date (avec les champs \"dateDebut\" et \"dateFin\").\nAucun champ de formule ne peut-être inclus dans le triptyque de champ formant une relation de dépendance de dates."
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 0
+        },
+        "id": "fldz90FrOXm5aweHA",
+        "name": "nbJrDevis",
+        "description": "▲ champ MANUEL ▲\nL'alimentation de ce champ consiste à réaliser une estimation du nombre de jours pour réaliser la tâche considérée (du dire d'expert /!\\)"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldk0qGyNY7wirFt9",
+        "name": "dateFin",
+        "description": "champs de dépendance de date (avec les champs \"dateDebut\" et \"nbJr\").\nAucun champ de formule ne peut-être inclus dans le triptyque de champ formant une relation de dépendance de dates."
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "WORKDAY({fldfMfb8vgR3h8qL4}, {fldz90FrOXm5aweHA})",
+          "referencedFieldIds": [
+            "fldfMfb8vgR3h8qL4",
+            "fldz90FrOXm5aweHA"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fld28YChtAxSPvh7P",
+        "name": "dateFinDevis",
+        "description": "champ \"calculé\" à partir des inputs suivants :\n- dateDebut (chantier)\n- nbJrDevis\n\nC'est un champ de calcul théorique prenant en compte (5 jours ouvrés par semaine, pas de calendrier de jours de congés inséré dans la fonction)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND(\r\n    OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\"),\r\n    {fldk0qGyNY7wirFt9},\r\n    {fld28YChtAxSPvh7P}\r\n  ),\r\n  DATETIME_DIFF({fldk0qGyNY7wirFt9}, {fld28YChtAxSPvh7P}, 'days'),\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld8cgFdmNPRZMhiJ",
+            "fldk0qGyNY7wirFt9",
+            "fld28YChtAxSPvh7P"
+          ],
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fld9PwSw1PhbJ3BEx",
+        "name": "ecartLivraison",
+        "description": "champ \"calculé\" signifiant la différence (en jours) entre la date de fin effective du chantier et la date de fin telle que estimée dans le devis.\nUne valeur négative signifie que l'entreprise Neobati a été efficace par rapport au devis fixé, l'inverse étant vrai"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selWE41F3JBPYElOm",
+              "name": "en cours",
+              "color": "greenBright"
+            },
+            {
+              "id": "sel3PoznOQRHEv6DF",
+              "name": "a faire",
+              "color": "cyanLight2"
+            },
+            {
+              "id": "sel12w7wPipN2ceSM",
+              "name": "termine",
+              "color": "blueBright"
+            }
+          ]
+        },
+        "id": "fldjHLndJ230VJFuT",
+        "name": "etatTache",
+        "description": "▲ champ MANUEL ▲\nL'alimentation de ce champ consiste à qualifier l'état de la tâche associée à un chantier.\nSi le statut de la tâche ne change/évolue/bouge pas, ce champ ne doit/sera pas modifié.\nA partir du moment où la tâche n'est pas en statut \"a faire\", le passage d'un état de tâche à un autre ne peut être que \"positif\"\n- La tâche est \"en cours\", elle peut rester \"en cours\" ou basculer en \"termine\".\nLes erreurs d'appréciation (passer une tâche de \"en cours\" à \"a faire\" ou \"termine\" à \"en cours\" ne sont pas gérées par cette application airTable"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldjHLndJ230VJFuT} = \"termine\", \"🏁 FINALISEE\",\r\n  IF({fldjHLndJ230VJFuT} = \"en cours\", \"🚧 EN COURS\",\r\n    IF({fldBc9ivGaoFoA6My} = \"❌ CONFLIT CONGES\", \"⛔ BLOQUE (CONGES)\",\r\n      IF(OR({fldhTQAL5qUFm267Q} = BLANK(), {fldoPmwKUz9hiSk3K} = \"termine\"), \r\n        \"🟢 PRET A DEMARRER\", \r\n        \"⏳ EN ATTENTE PREDECESSEUR\"\r\n      )\r\n    )\r\n  )\r\n)",
+          "referencedFieldIds": [
+            "fldjHLndJ230VJFuT",
+            "fldBc9ivGaoFoA6My",
+            "fldhTQAL5qUFm267Q",
+            "fldoPmwKUz9hiSk3K"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldLfxv0t4Fq79Db7",
+        "name": "etatOperationnel",
+        "description": "champ calculé permettant d'avoir une vision très \"fine\" de l'tat opérationnel et de la faisabilité de la tâche [N] (les options possibles sont :\n🏁 FINALISEE\",\n🚧 EN COURS,\n ❌ CONFLIT CONGES\n⛔ BLOQUE (CONGES)\n🟢 PRET A DEMARRER\n⏳ EN ATTENTE PREDECESSEUR"
+      },
+      {
+        "type": "lastModifiedTime",
+        "options": {
+          "isValid": true,
+          "referencedFieldIds": [
+            "fldjHLndJ230VJFuT"
+          ],
+          "result": {
+            "type": "dateTime",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              },
+              "timeFormat": {
+                "name": "24hour",
+                "format": "HH:mm"
+              },
+              "timeZone": "client"
+            }
+          }
+        },
+        "id": "fldrdiq1M9KAVCIE1",
+        "name": "MAJEtatTache",
+        "description": "champ technique indiquant la date et l'heure de la dernière modification du champ \"etatTache\" (ce champ a été créé car nécessaire pour une certaine automatisation)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldhTQAL5qUFm267Q",
+          "fieldIdInLinkedTable": "fldjHLndJ230VJFuT",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selWE41F3JBPYElOm",
+                  "name": "en cours",
+                  "color": "greenBright"
+                },
+                {
+                  "id": "sel3PoznOQRHEv6DF",
+                  "name": "a faire",
+                  "color": "cyanLight2"
+                },
+                {
+                  "id": "sel12w7wPipN2ceSM",
+                  "name": "termine",
+                  "color": "blueBright"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fldoPmwKUz9hiSk3K",
+        "name": "etat[N-1]",
+        "description": "champ purement \"technique\" permettant de déterminer l'état de la tache [N-1].\nPour la première tâche d'un chantier, cette valeur est par construction \"vide\""
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selx4RrmlVxyirIzR",
+              "name": "",
+              "color": "cyanDark1"
+            },
+            {
+              "id": "selU88x8J8x7i5A7Y",
+              "name": "",
+              "color": "blueBright"
+            },
+            {
+              "id": "selzObuRC3vx80V3l",
+              "name": "",
+              "color": "blueLight1"
+            },
+            {
+              "id": "selggBEIXKhXOunZ3",
+              "name": "",
+              "color": "cyanBright"
+            },
+            {
+              "id": "selbJjlr3f5iPD1Xh",
+              "name": "",
+              "color": "yellowBright"
+            },
+            {
+              "id": "selRP4CdEpsxBkvYf",
+              "name": "",
+              "color": "orangeBright"
+            }
+          ]
+        },
+        "id": "fldxbYEHMST9iuRFl",
+        "name": "visuel",
+        "description": "champ purement \"esthétique et pratique\" permettant de visualiser le positionnement d'une tâche en terme de progression d'un chantier.\nLe code couleur est parfaitement défini (avec une grosse hypothèse de 6 tâches maximum par chantier)."
+      },
+      {
+        "type": "button",
+        "id": "fldHR6JyrSEPjP4iD",
+        "name": "mailStatutTache",
+        "description": "champ du type \"bouton\" créé pour une automatisation avec un premier module du type webHook (tachePasseTermineWebhooks1.0)"
+      },
+      {
+        "type": "button",
+        "id": "fldLctwNu1J7M3wtX",
+        "name": "mailStatutChantier",
+        "description": "champ du type \"bouton\" créé pour une automatisation avec un module du type webHook (ChantierPasseTermineWebHook1.0)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldz90FrOXm5aweHA},\r\n  IF(AND({fldjHLndJ230VJFuT} != \"termine\", IS_BEFORE({fldk0qGyNY7wirFt9}, TODAY())), \"📅 RETARD\",\r\n    IF(AND({fldpEs3R9dLpfAvqa}, {fld67rCE0HzB0Sv0c} > {fldz90FrOXm5aweHA}), \"🚨 CRITIQUE\",\r\n      IF({fld67rCE0HzB0Sv0c} > {fldz90FrOXm5aweHA}, \"⚠️ derapage\",\r\n        IF(OR({fldjHLndJ230VJFuT} = \"a faire\", {fldjHLndJ230VJFuT} = \"en cours\"), \"⏳ en attente\", \r\n          IF({fldpEs3R9dLpfAvqa}, \"📍 jalon\", \"✅ OK\")\r\n        )\r\n      )\r\n    )\r\n  )\r\n)",
+          "referencedFieldIds": [
+            "fldz90FrOXm5aweHA",
+            "fldjHLndJ230VJFuT",
+            "fldk0qGyNY7wirFt9",
+            "fldpEs3R9dLpfAvqa",
+            "fld67rCE0HzB0Sv0c"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldKO6wkr4NMak7U9",
+        "name": "indiceTache",
+        "description": "champ calculé permettant de caractériser finement une tâche via une grille de lecture \"fine\" en intégrant la notion de jalon de la tâche (est Jalon OUI ou NON) dans la qulification.\n=> Une tâche jalon sera en retard sera toujours plus pénalisée (pour le même nombre de jours de retard) qu'une tâche non Jalon"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldjHLndJ230VJFuT} = \"termine\",\r\n  IF({fld67rCE0HzB0Sv0c} <= {fldz90FrOXm5aweHA}, \r\n    5, \r\n    MAX(0, 5 - (({fld67rCE0HzB0Sv0c} - {fldz90FrOXm5aweHA}) * IF({fldpEs3R9dLpfAvqa}, 2, 1)))\r\n  ),\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldjHLndJ230VJFuT",
+            "fld67rCE0HzB0Sv0c",
+            "fldz90FrOXm5aweHA",
+            "fldpEs3R9dLpfAvqa"
+          ],
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldTnyReXPhqf0jA2",
+        "name": "noteTache",
+        "description": "champ calculé (sur une base 5) permettant de \"noter\" la qualité d'exécution de la tâche en prenant en compte le statut Jalon de la tâche (si une tâche est Jalon, les retards seront plus lourdement pénalisés que si cette tâche n'est pas Jalon)"
+      },
+      {
+        "type": "currency",
+        "options": {
+          "precision": 0,
+          "symbol": "€"
+        },
+        "id": "fldGqx2OjLyerSYKZ",
+        "name": "achatHT",
+        "description": "achats (HT) effectivement réalisés dans le cadre de la réalisation d'une tâche"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldXXciQZq9YUjzO1",
+          "fieldIdInLinkedTable": "fldkWW8LndvqxXH3X",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldxDuuO0jd4JpwAo",
+        "name": "TJMCout (ressource)",
+        "description": "donnée naviguant depuis la table (ressource) identifiant le TJM de la ressource utilisée pour la tâche"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldXXciQZq9YUjzO1",
+          "fieldIdInLinkedTable": "fldkOU4jCavTLdgDp",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldeO5i8F9BrjBWIB",
+        "name": "TJMVente (ressource)",
+        "description": "donnée naviguant depuis la table (ressource) identifiant le TJM de vente (TJM Cout) * (1 + marge NeoBati)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND(\r\n    {fldjGSI84wxbm94Ze} = \"artisan\",\r\n    OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\")\r\n  ),\r\n  {fld67rCE0HzB0Sv0c} * {fldxDuuO0jd4JpwAo}\r\n)",
+          "referencedFieldIds": [
+            "fldjGSI84wxbm94Ze",
+            "fld8cgFdmNPRZMhiJ",
+            "fld67rCE0HzB0Sv0c",
+            "fldxDuuO0jd4JpwAo"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldRknrcBDfBOUlDL",
+        "name": "MOHT",
+        "description": "le coût de la MO interne (nbre jours x TJM HT) pour un chantier (⚪️ en cours OU ✅ termine)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND(\r\n    {fldjGSI84wxbm94Ze} = \"sous-traitant\",\r\n    OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\")\r\n  ),\r\n  {fld67rCE0HzB0Sv0c} * {fldxDuuO0jd4JpwAo}\r\n)",
+          "referencedFieldIds": [
+            "fldjGSI84wxbm94Ze",
+            "fld8cgFdmNPRZMhiJ",
+            "fld67rCE0HzB0Sv0c",
+            "fldxDuuO0jd4JpwAo"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldVRoeoc0VTO9pND",
+        "name": "MOSousTraiteHT",
+        "description": "le coût de la MO sous-traitéé (nbre jours x TJM HT) pour un chantier (⚪️ en cours OU ✅ termine)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\"),\r\n  ({fldRknrcBDfBOUlDL} + {fldVRoeoc0VTO9pND}) + {fldGqx2OjLyerSYKZ} + {fldYCTPD7yLJyyg7e},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld8cgFdmNPRZMhiJ",
+            "fldRknrcBDfBOUlDL",
+            "fldVRoeoc0VTO9pND",
+            "fldGqx2OjLyerSYKZ",
+            "fldYCTPD7yLJyyg7e"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldW0uhoHB8MESS9y",
+        "name": "coutReelHT",
+        "description": "champ calculé (pour les chantiers ⚪️ en cours OU ✅ termine) représentant le coût de réalisation effectif (HT) de la tâche ((MOHT MOSousTraiteHT + achatHT + KMCout)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\"),\r\n  ({fldz90FrOXm5aweHA} * {fldxDuuO0jd4JpwAo}) + {fldGqx2OjLyerSYKZ} + {fldldZPrSeYk4FLjP},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld8cgFdmNPRZMhiJ",
+            "fldz90FrOXm5aweHA",
+            "fldxDuuO0jd4JpwAo",
+            "fldGqx2OjLyerSYKZ",
+            "fldldZPrSeYk4FLjP"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldY4bGA3pD8rw5FN",
+        "name": "coutDevisHT",
+        "description": "champ calculé (pour les chantiers ⚪️ en cours OU ✅ termine) représentant le coût de réalisation tel que estimé par le devis (HT) de la tâche ((MOHT MOSousTraiteHT + achatHT + KMCout)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\"),\r\n  ({fldz90FrOXm5aweHA} * {fldeO5i8F9BrjBWIB}) + {fldGqx2OjLyerSYKZ} + {fldldZPrSeYk4FLjP},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld8cgFdmNPRZMhiJ",
+            "fldz90FrOXm5aweHA",
+            "fldeO5i8F9BrjBWIB",
+            "fldGqx2OjLyerSYKZ",
+            "fldldZPrSeYk4FLjP"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fld61v38fbaeKtF3L",
+        "name": "CADevisHT",
+        "description": "la facturation (HT) telle que calculée initialement par le devis"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  OR({fld8cgFdmNPRZMhiJ} = \"⚪️ en cours\", {fld8cgFdmNPRZMhiJ} = \"✅ termine\"),\r\n  {fld61v38fbaeKtF3L} * (1 + {fldhiZYqYEP6IcG8F}),\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld8cgFdmNPRZMhiJ",
+            "fld61v38fbaeKtF3L",
+            "fldhiZYqYEP6IcG8F"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldmJhYuZu5LqEd3x",
+        "name": "CADevisTTC",
+        "description": "champ calculé à partir du champ \"CADevisHT\" en y incluant la notion de TVA (variable selon le type de client)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldW0uhoHB8MESS9y}, {fld61v38fbaeKtF3L}),\r\n  {fld61v38fbaeKtF3L} - {fldW0uhoHB8MESS9y},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldW0uhoHB8MESS9y",
+            "fld61v38fbaeKtF3L"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldXd83Kq7HV0jqMo",
+        "name": "margeBruteHT",
+        "description": "champ calculé qui représente ce qui a été facturé Vs le cout réel de la tache.\nSi le chiffre est positif, cela va dans le sens de l'entreprise Neobati\n"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldXd83Kq7HV0jqMo}, {fld61v38fbaeKtF3L} > 0),\r\n  {fldXd83Kq7HV0jqMo} / {fld61v38fbaeKtF3L}\r\n)",
+          "referencedFieldIds": [
+            "fldXd83Kq7HV0jqMo",
+            "fld61v38fbaeKtF3L"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldmhMtadYjCC9rbr",
+        "name": "margeBruteHT%",
+        "description": "champ calculé représentant le rapport entre la \"margeBruteHT\" et le champ \"CADevisHT\""
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldmhMtadYjCC9rbr}, {fldeO5i8F9BrjBWIB} > 0),\r\n  IF({fldmhMtadYjCC9rbr} < ({fldeO5i8F9BrjBWIB} - {fldxDuuO0jd4JpwAo}) / {fldeO5i8F9BrjBWIB}, \r\n    \"⚠️ marge en baisse\", \r\n    \"✅ marge conforme/superieure\"\r\n  ),\r\n  \"⚪️ en attente\"\r\n)",
+          "referencedFieldIds": [
+            "fldmhMtadYjCC9rbr",
+            "fldeO5i8F9BrjBWIB",
+            "fldxDuuO0jd4JpwAo"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldJT9LqmP0YuOIF3",
+        "name": "indiceMargeBrute%",
+        "description": "champ calculé comparant le champ \"margeBruteHT%\" avec la marge mécaniquement prise entre les TJMVente et TJMCout"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldW0uhoHB8MESS9y} > 0, {fld61v38fbaeKtF3L}),\r\n  {fld61v38fbaeKtF3L} / {fldW0uhoHB8MESS9y},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldW0uhoHB8MESS9y",
+            "fld61v38fbaeKtF3L"
+          ],
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 2
+            }
+          }
+        },
+        "id": "fldlV1kcaQAMNrwsU",
+        "name": "IPTache",
+        "description": "champ calculé (IP pour indice de performance) comparant le facturé de la tâche rapporté à son coût "
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblAJbSHM8jU9YUme",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldjh5tQGcO5MhNsX"
+        },
+        "id": "fldXXciQZq9YUjzO1",
+        "name": "ID (ressource)",
+        "description": "champ \"navigant\" depuis la table \"ressource\" identifiant la ressource utilisée pour la tâche (prenom + nom + appartenance) "
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldFPiU7M3PyKeA8D"
+        },
+        "id": "fldhTQAL5qUFm267Q",
+        "name": "N-1",
+        "description": "champ de dépendance indiquant la tâche N-1 associée à la tâche N (utilisé dans le champ \"etatOperationnel\")"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldhTQAL5qUFm267Q"
+        },
+        "id": "fldFPiU7M3PyKeA8D",
+        "name": "N+1",
+        "description": "champ de dépendance indiquant la tâche N+1 associée à la tâche N (utilisé dans le champ \"etatOperationnel\")"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldXXciQZq9YUjzO1",
+          "fieldIdInLinkedTable": "flderlh9CyuPwPX5w",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selaYI9680w7jJLh0",
+                  "name": "artisan",
+                  "color": "greenBright"
+                },
+                {
+                  "id": "selYwOtXcu0yQuRbu",
+                  "name": "sous-traitant",
+                  "color": "blueLight2"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fldjGSI84wxbm94Ze",
+        "name": "statut (ressource)",
+        "description": "champ naviguant depuis la table \"ressource\" qualifiant la nature professionnelle de l'artisan affecté à la tâche"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldXXciQZq9YUjzO1",
+          "fieldIdInLinkedTable": "fldusVjMxVTSleKmB",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldCOwAZaljZpLajk",
+        "name": "DdC (ressource)",
+        "description": "champ naviguant depuis la table \"ressource\" indiquant la date de début des prochains congés posés par l'artisan Neobati"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldXXciQZq9YUjzO1",
+          "fieldIdInLinkedTable": "fldMmHymh6yenynhh",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldjRKJYw7OomqgGC",
+        "name": "DfC (ressource)",
+        "description": "champ naviguant depuis la table \"ressource\" indiquant la date de fin des prochains congés posés par l'artisan Neobati"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldjGSI84wxbm94Ze} = \"artisan\", {fldCOwAZaljZpLajk}, {fldjRKJYw7OomqgGC}),\r\n  IF(\r\n    AND(\r\n      {fldfMfb8vgR3h8qL4} <= {fldjRKJYw7OomqgGC},\r\n      {fldk0qGyNY7wirFt9} >= {fldCOwAZaljZpLajk}\r\n    ),\r\n    \"❌ CONFLIT CONGES\", \r\n    \"✅ OK\"\r\n  ),\r\n  IF({fldjGSI84wxbm94Ze} = \"sous-traitant\", \"✅ OK (s-t)\", \"❓ SANS RESSOURCE\")\r\n)",
+          "referencedFieldIds": [
+            "fldjGSI84wxbm94Ze",
+            "fldCOwAZaljZpLajk",
+            "fldjRKJYw7OomqgGC",
+            "fldfMfb8vgR3h8qL4",
+            "fldk0qGyNY7wirFt9"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldBc9ivGaoFoA6My",
+        "name": "dispo?",
+        "description": "champ calculé permettant de savoir si la ressource interne est disponible pour la tâche considérée (✅ OK ou ❌ CONFLIT CONGES) en posant l'hypothèse qu'en sous-traiatnt est toujours disponible (principe de l'interim)"
+      },
+      {
+        "type": "lastModifiedTime",
+        "options": {
+          "isValid": true,
+          "referencedFieldIds": [],
+          "result": {
+            "type": "dateTime",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              },
+              "timeFormat": {
+                "name": "24hour",
+                "format": "HH:mm"
+              },
+              "timeZone": "client"
+            }
+          }
+        },
+        "id": "fldvJOhFQBSHffXag",
+        "name": "MAJRec",
+        "description": "champ technique indiquant la date et l'heure de la dernière modification d'un champ de la table \"tache\""
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 0
+        },
+        "id": "fldefIHgBKBrpfufN",
+        "name": "n°"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldlErFKMI9HWntnE",
+          "result": {
+            "type": "multipleRecordLinks",
+            "options": {
+              "isReversed": false,
+              "prefersSingleRecordLink": false
+            }
+          }
+        },
+        "id": "fldC0eO7Wv1VeyDhA",
+        "name": "nomClient (chantier)"
+      },
+      {
+        "type": "checkbox",
+        "options": {
+          "icon": "check",
+          "color": "greenBright"
+        },
+        "id": "fldpEs3R9dLpfAvqa",
+        "name": "jalon"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldJ1dh2wgIeKvfAv",
+          "fieldIdInLinkedTable": "fldQl0draQY7iTwfa",
+          "result": {
+            "type": "number",
+            "options": {
+              "precision": 1
+            }
+          }
+        },
+        "id": "fld4K8lyPjq9QVxvC",
+        "name": "KM (chantier)",
+        "description": "champ généré par l'IA calculant la distance approximative (vol d'oiseau) entre le lieu de domiciliation de l'entreprise Neobati et l'adresse effective du chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "(2 * 0.60) * {fld4K8lyPjq9QVxvC} * {fld67rCE0HzB0Sv0c}",
+          "referencedFieldIds": [
+            "fld4K8lyPjq9QVxvC",
+            "fld67rCE0HzB0Sv0c"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldYCTPD7yLJyyg7e",
+        "name": "KMCout",
+        "description": "champ calculé pour prendre en compte la distance du chantier par rapport au lieu de domiciliation de l'entreprise (formule \"standard\" validée par dire d'expert IA) en tenant compte de la durée effective de la tâche"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "(2 * 0.60) * {fld4K8lyPjq9QVxvC} * {fldz90FrOXm5aweHA}",
+          "referencedFieldIds": [
+            "fld4K8lyPjq9QVxvC",
+            "fldz90FrOXm5aweHA"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldldZPrSeYk4FLjP",
+        "name": "KMDevis",
+        "description": "champ calculé pour prendre en compte la distance du chantier par rapport au lieu de domiciliation de l'entreprise (formule \"standard\" validée par dire d'expert IA) en tenant compte de la durée théorique de la tâche (liée au devis)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblqd8oxWZcAl8JUi",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldAKLWkFeR9tHai9"
+        },
+        "id": "fldt88dRZ1kqfb6Q4",
+        "name": "ligneFacture"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblFM5ybFUlFNbSaF",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldRBT0FJZRzmphC4"
+        },
+        "id": "fldWgyjJ4r87ZLTSG",
+        "name": "histoTache"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": []
+        },
+        "id": "fldhKwXN2587cMv8y",
+        "name": "testKanban"
+      },
+      {
+        "type": "singleLineText",
+        "id": "fldc3Te1ZhcuUd8zj",
+        "name": "Copie de histoTache"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwSNt7aNHf7Dp0Hn",
+        "name": "[PRC-Grid]",
+        "type": "grid"
+      },
+      {
+        "id": "viw4J15ADm4qeHs38",
+        "name": "[OP-Gantt] C2C - Vue Chantier Active",
+        "type": "block"
+      },
+      {
+        "id": "viw0jzUPVPXGJf6M2",
+        "name": "[OP-Gantt] C2C - Vue Chantier Historique",
+        "type": "block"
+      },
+      {
+        "id": "viw1INQ7GPc9OE7K5",
+        "name": "[OP-Grid] C2C - Vue Chantier (active + Historique)",
+        "type": "grid"
+      },
+      {
+        "id": "viwYTC388ghVL97B4",
+        "name": "[OP-List] C2C - Tache 🟢 PRET A DEMARRER",
+        "type": "levels"
+      },
+      {
+        "id": "viwlMeGBBokYXABoO",
+        "name": "[OP-List] C2C - Tache ⏳ EN ATTENTE PREDECESSEUR",
+        "type": "levels"
+      },
+      {
+        "id": "viwTizFgOb8tRjZlA",
+        "name": "[OP-List] C2C - Tache ❌ CONFLIT CONGES",
+        "type": "levels"
+      }
+    ]
+  },
+  {
+    "id": "tblFM5ybFUlFNbSaF",
+    "name": "histoTache",
+    "primaryFieldId": "fldO7SYABEcvnAyBN",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"histoTache - \" & {fldizt6YutdFW4Yqy}",
+          "referencedFieldIds": [
+            "fldizt6YutdFW4Yqy"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldO7SYABEcvnAyBN",
+        "name": "ID",
+        "description": "simple champ \"technique\" qui permet d'avoir un identifiant unique pour cette table possédant une pseudo \"dimension historique\""
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblJY52aKusdYMtQZ",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldpfdCGes88PZew5"
+        },
+        "id": "fldizt6YutdFW4Yqy",
+        "name": "ID (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le chantier considéré"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldizt6YutdFW4Yqy",
+          "fieldIdInLinkedTable": "fldlErFKMI9HWntnE",
+          "result": {
+            "type": "multipleRecordLinks",
+            "options": {
+              "isReversed": false,
+              "prefersSingleRecordLink": false
+            }
+          }
+        },
+        "id": "fldVMV6QExpIamakV",
+        "name": "nomClient (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le client ayant commandité le chantier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldizt6YutdFW4Yqy",
+          "fieldIdInLinkedTable": "fldWWNzS8nbqOoWc0",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldXE2Htm0A3hua9v",
+        "name": "emailClient (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le mail du client ayant commandité le chantier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldizt6YutdFW4Yqy",
+          "fieldIdInLinkedTable": "fldkdJbxurzhhVtaf",
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldeco4ClQsiBhu3s",
+        "name": "statut (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" caractérisant officiellement le statut d'un chantier"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldWgyjJ4r87ZLTSG"
+        },
+        "id": "fldRBT0FJZRzmphC4",
+        "name": "ID (tache)",
+        "description": "▲ champ manuel ▲\nIl faut \"mapper\" chacune des tâches associées au chantier considéré (ce qui est laborieux) mais la codification utilisée dans la table \"tache\" permet de faciliter ce mapping"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldRBT0FJZRzmphC4",
+          "fieldIdInLinkedTable": "fldfMfb8vgR3h8qL4",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldtJPKIbVEqvw5Ka",
+        "name": "dateDebut (tache)",
+        "description": "champ de récupération (depuis la table \"tache\") des dates de début de chacune des tâches associées au chantier considéré"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldRBT0FJZRzmphC4",
+          "fieldIdInLinkedTable": "fldmmnXhfsmHn96t7",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "doesNotContain",
+                "operands": [
+                  "fld8cgFdmNPRZMhiJ",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldGBY7e3sBqRrJXV",
+        "name": "crTerrain (tache)",
+        "description": "champ d'agrégation des comptes-rendus de tâche réalisés par le terrain"
+      },
+      {
+        "type": "aiText",
+        "options": {
+          "referencedFieldIds": [
+            "fldGBY7e3sBqRrJXV"
+          ],
+          "prompt": [
+            "fais moi une synthèse en 3 ou 4 bullets points du champ ",
+            {
+              "field": {
+                "fieldId": "fldGBY7e3sBqRrJXV"
+              }
+            },
+            " quand le champ n'est pas vide !\n"
+          ]
+        },
+        "id": "fldUHaGkbPwl8OXJk",
+        "name": "resume"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldRBT0FJZRzmphC4",
+          "fieldIdInLinkedTable": "fldRZUB4kwjTopmcQ",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "doesNotContain",
+                "operands": [
+                  "fld8cgFdmNPRZMhiJ",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "multipleAttachments",
+            "options": {
+              "isReversed": false
+            }
+          }
+        },
+        "id": "fldZEo9jFAUQefOws",
+        "name": "photoAvant (tache)",
+        "description": "champ d'agrégation des photos avant travaux pour les différentes tâches à réaliser"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldRBT0FJZRzmphC4",
+          "fieldIdInLinkedTable": "fldib8skcDrfz0nPz",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "doesNotContain",
+                "operands": [
+                  "fld8cgFdmNPRZMhiJ",
+                  "⏳ a venir"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "multipleAttachments",
+            "options": {
+              "isReversed": false
+            }
+          }
+        },
+        "id": "fldUHDJM7BypJZPYs",
+        "name": "photoApres (tache)",
+        "description": "champ d'agrégation des photos après travaux pour les différentes tâches réalisées"
+      },
+      {
+        "type": "autoNumber",
+        "id": "fldfQtijLWs79Fwwv",
+        "name": "n°"
+      },
+      {
+        "type": "multipleAttachments",
+        "options": {
+          "isReversed": false
+        },
+        "id": "fldobHejSvhEGefhi",
+        "name": "Attachments"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwzFKaGSzmoc51SW",
+        "name": "[PRC - Grid]",
+        "type": "grid"
+      },
+      {
+        "id": "viwgjvlawWhrRTRRr",
+        "name": "[OP - Grid] C2C - x(⏳ a venir)",
+        "type": "grid"
+      },
+      {
+        "id": "viwxdlBqcG67svT9s",
+        "name": "[OP - Gallery] C2C - x(⏳ a venir) ",
+        "type": "gallery"
+      }
+    ]
+  },
+  {
+    "id": "tblpmcvAQFucslfrq",
+    "name": "facture",
+    "primaryFieldId": "fldQTALaHkZDy2UVP",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"facture [\" & {fldl0ZYB7iJxjvPZZ} & \"]\"",
+          "referencedFieldIds": [
+            "fldl0ZYB7iJxjvPZZ"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldQTALaHkZDy2UVP",
+        "name": "ID",
+        "description": "champ \"technique\" permettant de construire un identifiant unique par facture"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblJY52aKusdYMtQZ",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldhzGaWFTDPBL64n"
+        },
+        "id": "fldl0ZYB7iJxjvPZZ",
+        "name": "ID (chantier)",
+        "description": "▲ champ manuel ▲\nIl faut \"mapper\" le chantier associé à la facture ... mais la codification utilisée dans la table \"chantier\" permet de faciliter ce mapping"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "fldlErFKMI9HWntnE",
+          "result": {
+            "type": "multipleRecordLinks",
+            "options": {
+              "isReversed": false,
+              "prefersSingleRecordLink": false
+            }
+          }
+        },
+        "id": "fldVfL3s4jsIODxOt",
+        "name": "nomClient (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le nom du client associé à la facture"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "fldCgBxFHENPa7VuX",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selxvRfJRayn6M5Mu",
+                  "name": "particulier",
+                  "color": "greenLight1"
+                },
+                {
+                  "id": "sel6PrraqecHnV8Hv",
+                  "name": "professionnel",
+                  "color": "yellowBright"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fld7BeEXgHiWOr9lQ",
+        "name": "type (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le type de client (seulement 2 options possibles)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "fldWWNzS8nbqOoWc0",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldkDClrweZr9y92A",
+        "name": "email (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer l'adresse mail du client"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "fldkdJbxurzhhVtaf",
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldegsoeQNl55I9xB",
+        "name": "statut (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer le statut du chantier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "fldLVkasSdGHT0j9b",
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldqbA5DfBk6okryP",
+        "name": "TVA (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer le taux de TVA à appliquer à un chantier (en fonction du type de cleint)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblqd8oxWZcAl8JUi",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldPIGqZHJvniukw0"
+        },
+        "id": "fldgjpaoPLi8sP7CR",
+        "name": "ID (ligneFacture)",
+        "description": "▲ champ manuel ▲\nIl faut \"mapper\" le chantier associé à la facture ... mais la codification utilisée dans la table \"chantier\" permet de faciliter ce mapping !!!!!!"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldgjpaoPLi8sP7CR",
+          "fieldIdInLinkedTable": "fldD4YXL2iHpBUaQF",
+          "referencedFieldIds": [
+            "fldegsoeQNl55I9xB"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldQZq89w6lpUoJKr",
+        "name": "CADevisHT (ligneFacture)",
+        "description": "champ de cumul (depuis la table \"ligneFacture\") du type Somme (avec filtre sur l'état du chantier ✅ termine ou ⚪️ en cours) sur la tarification HT des tâches associées à ce chantier"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldgjpaoPLi8sP7CR",
+          "fieldIdInLinkedTable": "fldD4YXL2iHpBUaQF",
+          "referencedFieldIds": [],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldzZwAKIAHWViQQz",
+                  "✅ paye"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldZwMzcc9DfEtddz",
+        "name": "CADevisHT_paye (ligneFacture)",
+        "description": "champ de cumul (depuis la table \"ligneFacture\") du type Somme (avec filtre sur l'état du chantier ✅ termine ou ⚪️ en cours et statut en paye sur la ligne de facture) sur la tarification HT des tâches associées à ce chantier"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldgjpaoPLi8sP7CR",
+          "fieldIdInLinkedTable": "fldD4YXL2iHpBUaQF",
+          "referencedFieldIds": [],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldzZwAKIAHWViQQz",
+                  "✅ paye (RETARD)"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldN574WhcK7EI9Sc",
+        "name": "CADevisHT_payeRetard (ligneFacture)",
+        "description": "champ de cumul (depuis la table \"ligneFacture\") du type Somme (avec filtre sur l'état du chantier ✅ termine ou ⚪️ en cours et statut en paye (RETARD) sur la ligne de facture) sur la tarification HT des tâches associées à ce chantier"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldgjpaoPLi8sP7CR",
+          "fieldIdInLinkedTable": "fldD4YXL2iHpBUaQF",
+          "referencedFieldIds": [],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldzZwAKIAHWViQQz",
+                  "🔵 en attente"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldeAXewuvecQnEm5",
+        "name": "CADevisHT_enAttente (ligneFacture)",
+        "description": "champ de cumul (depuis la table \"ligneFacture\") du type Somme (avec filtre sur l'état du chantier ✅ termine ou ⚪️ en cours et statut en attente) sur la ligne de facture) sur la tarification HT des tâches associées à ce chantier"
+      },
+      {
+        "type": "rollup",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldgjpaoPLi8sP7CR",
+          "fieldIdInLinkedTable": "fldD4YXL2iHpBUaQF",
+          "referencedFieldIds": [],
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldzZwAKIAHWViQQz",
+                  "🚨 impaye"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldDpUKEvqXMDGJGG",
+        "name": "CADevisHT_impaye (ligneFacture)",
+        "description": "champ de cumul (depuis la table \"ligneFacture\") du type Somme (avec filtre sur l'état du chantier ✅ termine ou ⚪️ en cours et statut impaye) sur la ligne de facture) sur la tarification HT des tâches associées à ce chantier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldl0ZYB7iJxjvPZZ",
+          "fieldIdInLinkedTable": "flduuz2zvFFJFtvmc",
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldPpHTBSRht1aj9C",
+        "name": "devisTTC (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" affichant la valeur TTC du devis du chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldQZq89w6lpUoJKr},\r\n(1+{fldqbA5DfBk6okryP}) * {fldQZq89w6lpUoJKr} / {fldPpHTBSRht1aj9C}\r\n)",
+          "referencedFieldIds": [
+            "fldQZq89w6lpUoJKr",
+            "fldqbA5DfBk6okryP",
+            "fldPpHTBSRht1aj9C"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldsTpLYG8wiS0yts",
+        "name": "%FactureRealiseTTC",
+        "description": "champ calculé permettant d'objectiver la pertinence du devis total défini avant le lancement effectif du chantier"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwbrWCv03rIJMJUF",
+        "name": "[PRC-Grid]",
+        "type": "grid"
+      },
+      {
+        "id": "viwN6xH0m3lZiDy1Z",
+        "name": "[OP-List] Adm",
+        "type": "levels"
+      }
+    ]
+  },
+  {
+    "id": "tblqd8oxWZcAl8JUi",
+    "name": "ligneFacture",
+    "primaryFieldId": "fldxrUGa4pyxGNP9Z",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"ligneFacture- \" & {fldBxY8YGI6KMskfh} &\" - \" & {fldAKLWkFeR9tHai9}",
+          "referencedFieldIds": [
+            "fldBxY8YGI6KMskfh",
+            "fldAKLWkFeR9tHai9"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldxrUGa4pyxGNP9Z",
+        "name": "ID",
+        "description": "champ \"technique\" permettant de construire un identifiant unique par ligne de facture"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldt88dRZ1kqfb6Q4"
+        },
+        "id": "fldAKLWkFeR9tHai9",
+        "name": "ID (tache)",
+        "description": "champ naviguant depuis la table \"tache\" récupérant la tâche spécifique à la ligne de facture considérée"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fldDDnQI6VGIHBU8R",
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldeClJpirGPYdBGN",
+        "name": "nomTache (tache)",
+        "description": "champ naviguant depuis la table \"tache\" identifiant le contenu terrain de la tâche considérée"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPIGqZHJvniukw0",
+          "fieldIdInLinkedTable": "fldVfL3s4jsIODxOt",
+          "result": {
+            "type": "multipleRecordLinks",
+            "options": {
+              "isReversed": false,
+              "prefersSingleRecordLink": false
+            }
+          }
+        },
+        "id": "fldTBTWpvZ5ccKcxy",
+        "name": "ID (client)",
+        "description": "champ naviguant depuis la table \"client\" identifiant le client concerné par la tâche considérée"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldCtBTvhYMvlQMIE} != \"a faire\", {fldTBTWpvZ5ccKcxy} & \"\")",
+          "referencedFieldIds": [
+            "fldCtBTvhYMvlQMIE",
+            "fldTBTWpvZ5ccKcxy"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldclTGfEfjeQmTeB",
+        "name": "client",
+        "description": "champ \"technique\""
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPIGqZHJvniukw0",
+          "fieldIdInLinkedTable": "fld7BeEXgHiWOr9lQ",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selxvRfJRayn6M5Mu",
+                  "name": "particulier",
+                  "color": "greenLight1"
+                },
+                {
+                  "id": "sel6PrraqecHnV8Hv",
+                  "name": "professionnel",
+                  "color": "yellowBright"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fldL8p9mlkUk2xnrP",
+        "name": "type (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de caractériser la nature du client"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fldjHLndJ230VJFuT",
+          "result": {
+            "type": "singleSelect",
+            "options": {
+              "choices": [
+                {
+                  "id": "selWE41F3JBPYElOm",
+                  "name": "en cours",
+                  "color": "greenBright"
+                },
+                {
+                  "id": "sel3PoznOQRHEv6DF",
+                  "name": "a faire",
+                  "color": "cyanLight2"
+                },
+                {
+                  "id": "sel12w7wPipN2ceSM",
+                  "name": "termine",
+                  "color": "blueBright"
+                }
+              ]
+            }
+          }
+        },
+        "id": "fldCtBTvhYMvlQMIE",
+        "name": "etatTache (tache)",
+        "description": "champ naviguant depuis la table \"tache\" permettant d'identifier le  statut de la tâche"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fldk0qGyNY7wirFt9",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldKp0rv7dmEmbAUf",
+        "name": "dateFin (tache)",
+        "description": "champ de recherche depuis la table \"tache\" permettant de récupérer la date de fin effective de la tâche (utilisée dans le champ calculé suivant)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldCtBTvhYMvlQMIE} = \"termine\",\r\nWORKDAY({fldKp0rv7dmEmbAUf}, 3),\r\nBLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldCtBTvhYMvlQMIE",
+            "fldKp0rv7dmEmbAUf"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fld5AwkIndAitBvrN",
+        "name": "dateEnvoiLigneFacture",
+        "description": "champ calculé (à partir de la date de fin de la tâche) avec la convention que la facture est envoyée systématiquement 3 jours ouvrés après le passage de la tâche en [termine]"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  {fld5AwkIndAitBvrN},\r\n  DATEADD({fld5AwkIndAitBvrN}, 7, 'days'),\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fld5AwkIndAitBvrN"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldykgPTm8QFcMykZ",
+        "name": "dateLimiteLigneFacture",
+        "description": "champ calculé (à partir de la date d'envoi de la ligne de facture) avec la convention d'une limite fixée à 1 semaine par rapport à cette date d'envoi"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldCfphD9961PAAVi",
+        "name": "dateReceptionLigneFacture",
+        "description": "▲ champ manuel ▲\nUne saisie de la date de réception de la ligne de facture associée à la tâche considérée"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fld61v38fbaeKtF3L",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldjHLndJ230VJFuT",
+                  "sel12w7wPipN2ceSM"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldD4YXL2iHpBUaQF",
+        "name": "CADevisHT (tache)",
+        "description": "champ naviguant depuis la table \"tache\" permettant de récupérer le montant HT facturé pour la tâche en question"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  {fldCfphD9961PAAVi},\r\n  IF(IS_AFTER({fldCfphD9961PAAVi}, {fldykgPTm8QFcMykZ}), \"✅ paye (RETARD)\", \"✅ paye\"),\r\n  IF(\r\n    {fld5AwkIndAitBvrN},\r\n    IF(IS_BEFORE({fldykgPTm8QFcMykZ}, TODAY()), \"🚨 impaye\", \"🔵 en attente\"),\r\n    IF({fldCtBTvhYMvlQMIE} = \"termine\", \"⏳ a envoyer\", BLANK())\r\n  )\r\n)",
+          "referencedFieldIds": [
+            "fldCfphD9961PAAVi",
+            "fldykgPTm8QFcMykZ",
+            "fld5AwkIndAitBvrN",
+            "fldCtBTvhYMvlQMIE"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldzZwAKIAHWViQQz",
+        "name": "statutLigneFacture",
+        "description": "champ calculé permettant de qualifier le statut de paiement d'une ligne de facture avec les options suivantes :\n✅ paye\n✅ paye (RETARD)\n🔵 en attente\n🚨 impaye"
+      },
+      {
+        "type": "autoNumber",
+        "id": "fldBxY8YGI6KMskfh",
+        "name": "n°"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPIGqZHJvniukw0",
+          "fieldIdInLinkedTable": "fldkDClrweZr9y92A",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldQJzaJ9m3skXauB",
+        "name": "email (facture)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblpmcvAQFucslfrq",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldgjpaoPLi8sP7CR"
+        },
+        "id": "fldPIGqZHJvniukw0",
+        "name": "facture"
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 0
+        },
+        "id": "fldrVAU7WmmnDNhSL",
+        "name": "nbRelance"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fldecQxqPd3bzzPKk",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldjHLndJ230VJFuT",
+                  "sel12w7wPipN2ceSM"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldWcx65KAXMfvWwF",
+        "name": "email (tache)",
+        "description": "champ \"technique\""
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldAKLWkFeR9tHai9",
+          "fieldIdInLinkedTable": "fldsFMdMiiREnkMe6",
+          "filters": {
+            "operator": "and",
+            "operands": [
+              {
+                "operator": "=",
+                "operands": [
+                  "fldjHLndJ230VJFuT",
+                  "sel12w7wPipN2ceSM"
+                ]
+              }
+            ]
+          },
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "flddOwnp3RWceTRiR",
+        "name": "IDChantier (tache)",
+        "description": "champ naviguant depuis la table \"tache\" permettant d'identifier le chantier associé à la tâche (si et seulement si la tâche est en statut [termine])"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwNJ3y3itX9VV3Ir",
+        "name": "[PRC-Grid]",
+        "type": "grid"
+      },
+      {
+        "id": "viwYJJCTjnokvhLIx",
+        "name": "[OP-Grid] Adm - Paye",
+        "type": "grid"
+      },
+      {
+        "id": "viwuXXaTdsUDMPQFX",
+        "name": "[OP-Grid] Adm - En Attente",
+        "type": "grid"
+      },
+      {
+        "id": "viwfa9wuyFhpBnDuZ",
+        "name": "[OP-Grid] Adm - Impaye",
+        "type": "grid"
+      }
+    ]
+  },
+  {
+    "id": "tblti5bn9j2gJJD1c",
+    "name": "client",
+    "primaryFieldId": "fldVPf6kQNzqp48WR",
+    "fields": [
+      {
+        "type": "multilineText",
+        "id": "fldVPf6kQNzqp48WR",
+        "name": "ID",
+        "description": "identifiant du client ... pas de formule de déterminnation"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selxvRfJRayn6M5Mu",
+              "name": "particulier",
+              "color": "greenLight1"
+            },
+            {
+              "id": "sel6PrraqecHnV8Hv",
+              "name": "professionnel",
+              "color": "yellowBright"
+            }
+          ]
+        },
+        "id": "fldM3x0K7laFqvmOy",
+        "name": "typeClient",
+        "description": "champ (sélection unique) permettant de classifier la typologie du client"
+      },
+      {
+        "type": "multilineText",
+        "id": "fldSMyCc00aSUV5Xv",
+        "name": "adresseClient",
+        "description": "adresse du client (qui existe réellement) utilisé pour la détermination de la distance entre le chantier et Neobati utilisée dans le calcul de l'indemnité kilométrique"
+      },
+      {
+        "type": "multilineText",
+        "id": "fldMB7KAVpJ3kK5ce",
+        "name": "emailClient",
+        "description": "email du client"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  {fldM3x0K7laFqvmOy},\r\n  SWITCH(\r\n    {fldM3x0K7laFqvmOy},\r\n    \"particulier\", 0.10,\r\n    \"professionnel\", 0.20,\r\n    0.20\r\n  ),\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldM3x0K7laFqvmOy"
+          ],
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldXgEigaycruJVH7",
+        "name": "TVA",
+        "description": "Taux de TVA à appliquer pour le passage en TTC avec une hypothèse de différence de TVA en fonction de la typologie du client"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblJY52aKusdYMtQZ",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldlErFKMI9HWntnE"
+        },
+        "id": "fldO4wkmXkgAmaZi5",
+        "name": "ID (chantier)",
+        "description": "▲ champ manuel ▲\nPermet de mapper un client à un chantier"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwiAe0vdZ1hoagI6",
+        "name": "Grid view",
+        "type": "grid"
+      }
+    ]
+  },
+  {
+    "id": "tblrUcJG3kNCAy0eB",
+    "name": "devis",
+    "primaryFieldId": "fld1DofoZS2gVgulW",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "\"devis - \" & {fldX2MHYNYQTsbZTc} & \" \" & {fldPaoE8Mv2Zfm75q}",
+          "referencedFieldIds": [
+            "fldX2MHYNYQTsbZTc",
+            "fldPaoE8Mv2Zfm75q"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fld1DofoZS2gVgulW",
+        "name": "ID",
+        "description": "champ \"technique\" permettant de construire un identifiant unique par devis"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblJY52aKusdYMtQZ",
+          "isReversed": false,
+          "prefersSingleRecordLink": true,
+          "inverseLinkFieldId": "fldZVR8E7TEFFjcV4"
+        },
+        "id": "fldPaoE8Mv2Zfm75q",
+        "name": "ID (chantier)",
+        "description": "▲ champ manuel ▲\nIl faut \"mapper\" l'identifiant du chantier associé à chaque devis"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fldlErFKMI9HWntnE",
+          "result": {
+            "type": "multipleRecordLinks",
+            "options": {
+              "isReversed": false,
+              "prefersSingleRecordLink": false
+            }
+          }
+        },
+        "id": "fldRPTfPldchO6KN4",
+        "name": "nomClient (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant d'identifier le client (particulier ou entreprise) à mettre enn face de chaque devis (et donc chantier)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fld464Rsp8bsQCuTA",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fldPzjV81gWbZ3UXm",
+        "name": "nomChantier (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer le nom du chantier associé au devis"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fldWWNzS8nbqOoWc0",
+          "result": {
+            "type": "multilineText"
+          }
+        },
+        "id": "fld5nNdL2KDNgQ8S9",
+        "name": "email (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer l'adresse mail du client concerné par le devis"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fldRPTfPldchO6KN4} & \"\"",
+          "referencedFieldIds": [
+            "fldRPTfPldchO6KN4"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldo8ouGzYvMjOiYy",
+        "name": "client",
+        "description": "champ calculé pour simplement convertir le champ [nomClient (chantier)] en chaîne de caractères"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selqsgUrRg9LjpGjP",
+              "name": "OK",
+              "color": "greenBright"
+            },
+            {
+              "id": "selPOw3MmEOrZtz8I",
+              "name": "en attente",
+              "color": "greenLight1"
+            },
+            {
+              "id": "selN2OjzkOMsOh6Sd",
+              "name": "refuse",
+              "color": "orangeBright"
+            }
+          ]
+        },
+        "id": "fld0IchV2F3jBbNJ2",
+        "name": "devisValide",
+        "description": "▲ champ manuel ▲\nLe champ est du type Sélection Unique (OK, en attente, refuse)"
+      },
+      {
+        "type": "currency",
+        "options": {
+          "precision": 0,
+          "symbol": "€"
+        },
+        "id": "fld3w9D54XxTwNhLb",
+        "name": "devisHT",
+        "description": "▲ champ manuel ▲\nCe champ doit être alimenté de façon cohérente avec la nature/ampleur du chantier considéré"
+      },
+      {
+        "type": "currency",
+        "options": {
+          "precision": 0,
+          "symbol": "€"
+        },
+        "id": "fld3fBh2K9enCrzsC",
+        "name": "acompteHT",
+        "description": "▲ champ manuel ▲\nCe champ doit être alimenté en fonction du champ précédent [devisHT] (règle implicite du 33%)"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fldLVkasSdGHT0j9b",
+          "result": {
+            "type": "percent",
+            "options": {
+              "precision": 0
+            }
+          }
+        },
+        "id": "fldfSqo3Io0hKMBFu",
+        "name": "TVA (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de visualiser le taux de TVA (dépendant du type de client) associé au devis"
+      },
+      {
+        "type": "number",
+        "options": {
+          "precision": 0
+        },
+        "id": "fldgMa0pekYjgXbeX",
+        "name": "nbJrDevis",
+        "description": "▲ champ manuel ▲\nil est déterminé théoriquement par le chef de chantier après discussion avec les ressources (internes ou sous-traitées) affectées au chantier et doit être cohérent avec le devis du chantier"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "ROUND({fld3w9D54XxTwNhLb} * (1 + {fldfSqo3Io0hKMBFu}), 0)",
+          "referencedFieldIds": [
+            "fld3w9D54XxTwNhLb",
+            "fldfSqo3Io0hKMBFu"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldL5659ph1rMnwsm",
+        "name": "devisTTC",
+        "description": "champ calculé permettant de passer à la notion de devis TTC"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fld3fBh2K9enCrzsC},\r\nROUND({fld3fBh2K9enCrzsC} * (1 + {fldfSqo3Io0hKMBFu}), 0)\r\n)",
+          "referencedFieldIds": [
+            "fld3fBh2K9enCrzsC",
+            "fldfSqo3Io0hKMBFu"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldQXtq7t4cMoPz5O",
+        "name": "acompteTTC",
+        "description": "champ calculé permettant de passer à la notion d'acompte TTC"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fld8BEJCBp7MuIR5l",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fld979e7dmkuTboZV",
+        "name": "dateEnvoiDevis (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer la date d'envoi effective du devis associé au chantier"
+      },
+      {
+        "type": "multipleLookupValues",
+        "options": {
+          "isValid": true,
+          "recordLinkFieldId": "fldPaoE8Mv2Zfm75q",
+          "fieldIdInLinkedTable": "fldmNb4rdCjawxEGA",
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldTVszO2a4wGOzqx",
+        "name": "dateDebut (chantier)",
+        "description": "champ naviguant depuis la table \"chantier\" permettant de récupérer la date de début des travaux (calée sur la première tâche associée au chantier considéré)"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF({fldQXtq7t4cMoPz5O},\r\n  DATEADD({fldTVszO2a4wGOzqx}, -7, 'days')\r\n)",
+          "referencedFieldIds": [
+            "fldQXtq7t4cMoPz5O",
+            "fldTVszO2a4wGOzqx"
+          ],
+          "result": {
+            "type": "date",
+            "options": {
+              "dateFormat": {
+                "name": "friendly",
+                "format": "LL"
+              }
+            }
+          }
+        },
+        "id": "fldPkgaHlrziTH9qV",
+        "name": "dateAcompteTTC",
+        "description": "champ calculé à partir d'une convention : la date de versement de l'acompte doit avoir au plus tard 1 semaine avant le démarrage du chantier"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldeYPSYkmEWjNCTK",
+        "name": "dateAcompteVerse",
+        "description": "▲ champ manuel ▲\nPour notifier la date effective du versement de l'acompte"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  AND({fldQXtq7t4cMoPz5O}, {fldeYPSYkmEWjNCTK}, {fldeYPSYkmEWjNCTK} <= TODAY()), \r\n  {fldQXtq7t4cMoPz5O},\r\n  BLANK()\r\n)",
+          "referencedFieldIds": [
+            "fldQXtq7t4cMoPz5O",
+            "fldeYPSYkmEWjNCTK"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldIgsv9nKLj04jbq",
+        "name": "acomptePayeTTC",
+        "description": "champ calculé prenant comme arguments la valeur de l'acompte (TTC) et la date effective de versement de cet acompte"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "IF(\r\n  NOT({fldQXtq7t4cMoPz5O}), \r\n  \"🚫 sans acompte\",\r\n  IF({fldeYPSYkmEWjNCTK}, \"✅ OUI\", \"❌ NON\")\r\n)",
+          "referencedFieldIds": [
+            "fldQXtq7t4cMoPz5O",
+            "fldeYPSYkmEWjNCTK"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldlrD25JzBnGkVmk",
+        "name": "acompteVerse",
+        "description": "champ calculé qualifiant le versement de l'acompte avec 3 valeurs possibles :\n🚫 sans acompte\",\n✅ OUI\n❌ NON"
+      },
+      {
+        "type": "autoNumber",
+        "id": "fldX2MHYNYQTsbZTc",
+        "name": "n°"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fld0IchV2F3jBbNJ2} & \"\"",
+          "referencedFieldIds": [
+            "fld0IchV2F3jBbNJ2"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldjuUne2u3n8zhSW",
+        "name": "devisValideTxt"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwrBJN16z6pVsvjV",
+        "name": "Grid view",
+        "type": "grid"
+      }
+    ]
+  },
+  {
+    "id": "tblYRdVwHDjEANRMI",
+    "name": "expertise",
+    "primaryFieldId": "fld144uhvo4LZgjTZ",
+    "fields": [
+      {
+        "type": "multilineText",
+        "id": "fld144uhvo4LZgjTZ",
+        "name": "expertise",
+        "description": "liste d'expertises potentiels (non exhaustive) dans le monde du bâtiment"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selm1e6k7s5mY0ivG",
+              "name": "Jour",
+              "color": "blueLight2"
+            }
+          ]
+        },
+        "id": "fld5C0ft3KZ2M5gng",
+        "name": "unite",
+        "description": "unité temps de facturation d'un artisan (interne ou sous-traitant)"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblAJbSHM8jU9YUme",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "flduyRTlc8d68g2Oo"
+        },
+        "id": "fldwCpFuJEzHNncKN",
+        "name": "expertise (ressource)",
+        "description": "▲ champ manuel ▲\nPermet de faire le mapping entre les ressources disponibles (internes et sous-traitants) et les ôles d'expertise"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwkxuPM1fzG7qCHB",
+        "name": "Grid view",
+        "type": "grid"
+      }
+    ]
+  },
+  {
+    "id": "tblAJbSHM8jU9YUme",
+    "name": "ressource",
+    "primaryFieldId": "fldvIAITlqu1VjKhr",
+    "fields": [
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fld2MfIqxFOW03Q29} &\".\"&{fldzd6kkYXa28Ku6g} & \" (\" & {fldhWgcvUYEe9KHdx} & \")\"",
+          "referencedFieldIds": [
+            "fld2MfIqxFOW03Q29",
+            "fldzd6kkYXa28Ku6g",
+            "fldhWgcvUYEe9KHdx"
+          ],
+          "result": {
+            "type": "singleLineText"
+          }
+        },
+        "id": "fldvIAITlqu1VjKhr",
+        "name": "ID",
+        "description": "champ \"technique\" permettant de construire un identifiant unique par ressource (interne ou sous-traitant)"
+      },
+      {
+        "type": "multilineText",
+        "id": "fldzd6kkYXa28Ku6g",
+        "name": "prenom",
+        "description": "▲ champ manuel ▲\nprénom de la ressource"
+      },
+      {
+        "type": "multilineText",
+        "id": "fld2MfIqxFOW03Q29",
+        "name": "nom",
+        "description": "▲ champ manuel ▲\nnom de famille de la ressource"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selaYI9680w7jJLh0",
+              "name": "artisan",
+              "color": "greenBright"
+            },
+            {
+              "id": "selYwOtXcu0yQuRbu",
+              "name": "sous-traitant",
+              "color": "blueLight2"
+            }
+          ]
+        },
+        "id": "flderlh9CyuPwPX5w",
+        "name": "statut",
+        "description": "▲ champ manuel ▲\nQualification du \"type\" de ressource (interne ou sous-traitant)"
+      },
+      {
+        "type": "singleSelect",
+        "options": {
+          "choices": [
+            {
+              "id": "selb4zsWrf75XT4sf",
+              "name": "CloisonExpress",
+              "color": "blueLight2"
+            },
+            {
+              "id": "selAGxTDRzpeGO5o4",
+              "name": "DecoPro",
+              "color": "cyanLight2"
+            },
+            {
+              "id": "selFH7RiGSzb3Sy8e",
+              "name": "Neobati",
+              "color": "greenBright"
+            },
+            {
+              "id": "selC1RNnYkJBYdvh0",
+              "name": "Plombiers44",
+              "color": "greenLight2"
+            },
+            {
+              "id": "selYEtclZzBZQewuf",
+              "name": "ToitVite",
+              "color": "yellowLight2"
+            }
+          ]
+        },
+        "id": "fldhWgcvUYEe9KHdx",
+        "name": "appartenance",
+        "description": "▲ champ manuel ▲\nMapping entre l'appartenance à Neobati ou l'une des différentes maisons d'interim avec laquelle travaille Neobati"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblYRdVwHDjEANRMI",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldwCpFuJEzHNncKN"
+        },
+        "id": "flduyRTlc8d68g2Oo",
+        "name": "ID (expertise)",
+        "description": "champ naviguant depuis la table (expertise) listant les différents domaine d'expertise d'une ressource"
+      },
+      {
+        "type": "currency",
+        "options": {
+          "precision": 0,
+          "symbol": "€"
+        },
+        "id": "fldkWW8LndvqxXH3X",
+        "name": "TJMCout",
+        "description": "▲ champ manuel ▲\nCoût de la ressource pour la société Neobati"
+      },
+      {
+        "type": "formula",
+        "options": {
+          "isValid": true,
+          "formula": "{fldkWW8LndvqxXH3X} * 1.2\r\n",
+          "referencedFieldIds": [
+            "fldkWW8LndvqxXH3X"
+          ],
+          "result": {
+            "type": "currency",
+            "options": {
+              "precision": 0,
+              "symbol": "€"
+            }
+          }
+        },
+        "id": "fldkOU4jCavTLdgDp",
+        "name": "TJMVente",
+        "description": "▲ champ manuel ▲\nTarif de vente de la prestation de la ressource pour la société Neobati"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldusVjMxVTSleKmB",
+        "name": "DdC",
+        "description": "▲ champ manuel ▲\nDate de début des prochains congés (DdC) futurs posés par la ressource"
+      },
+      {
+        "type": "date",
+        "options": {
+          "dateFormat": {
+            "name": "friendly",
+            "format": "LL"
+          }
+        },
+        "id": "fldMmHymh6yenynhh",
+        "name": "DfC",
+        "description": "▲ champ manuel ▲\nDate de fin des prochains congés (DfC) futurs posés par la ressource"
+      },
+      {
+        "type": "multipleRecordLinks",
+        "options": {
+          "linkedTableId": "tblsJpjJkonnGwXEH",
+          "isReversed": false,
+          "prefersSingleRecordLink": false,
+          "inverseLinkFieldId": "fldXXciQZq9YUjzO1"
+        },
+        "id": "fldjh5tQGcO5MhNsX",
+        "name": "ID (tache)"
+      },
+      {
+        "type": "singleCollaborator",
+        "id": "fld2Gt9XwMm2SeGet",
+        "name": "utilisateur",
+        "description": "▲ champ manuel ▲\nMapping des personnes ayant accès à mon compte airTable"
+      }
+    ],
+    "views": [
+      {
+        "id": "viwBU8YZ6S0rFOQfv",
+        "name": "Grid view",
+        "type": "grid"
+      }
+    ]
+  }
+]
